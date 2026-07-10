@@ -1,14 +1,17 @@
-:root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --text: #141414;
-  --muted: #4f4f4f;
-  --brand: #0f0f0f;
-  --brand-2: #1d1d1d;
-  --brand-3: #2a2a2a;
-  --accent: #d61f26;
+﻿:root {
+  --bg: #EFF6FF;
+  --surface: #FFFFFF;
+  --text: #0F172A;
+  --muted: #64748B;
+  --brand: #1D4ED8;
+  --brand-2: #1E40AF;
+  --brand-3: #2563EB;
+  --accent: #F59E0B;
+  --accent-dark: #D97706;
+  --accent-light: #FEF3C7;
+  --navy: #0F172A;
   --radius: 14px;
-  --shadow: 0 16px 32px rgba(0, 0, 0, 0.1);
+  --shadow: 0 16px 32px rgba(29, 78, 216, 0.12);
 }
 
 * {
@@ -28,8 +31,8 @@
 }
 
 .top-bar {
-  background: #0b0b0b;
-  color: #f4f4f4;
+  background: #1E3A8A;
+  color: #BFDBFE;
   font-size: 0.87rem;
   border-bottom: 2px solid var(--accent);
 }
@@ -50,9 +53,10 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid #e6e6e6;
+  background: #1E3A8A;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 20px rgba(15, 23, 42, 0.3);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .header-content {
@@ -65,9 +69,9 @@
 
 .menu-toggle {
   display: none;
-  border: 1px solid #d9dee6;
-  background: #ffffff;
-  color: #1f2b38;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
   border-radius: 8px;
   padding: 0.35rem 0.55rem;
   font-size: 1.1rem;
@@ -93,11 +97,23 @@
   box-shadow: none;
 }
 
+.brand-logo-img {
+  height: 52px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-logo-img-footer {
+  height: 48px;
+  filter: brightness(0) invert(1);
+}
+
 .brand-logo-mark {
   width: 46px;
   height: 46px;
   border-radius: 10px;
-  background: #111111;
+  background: linear-gradient(135deg, #1D4ED8, #1E40AF);
   display: inline-grid;
   place-items: center;
 }
@@ -121,17 +137,17 @@
 .brand-logo-copy strong {
   font-size: 1.1rem;
   letter-spacing: 0.06em;
-  color: #111111;
+  color: #ffffff;
 }
 
 .brand-logo-copy strong span {
-  color: #d61f26;
+  color: #F59E0B;
 }
 
 .brand-logo-copy small {
   font-size: 0.6rem;
   letter-spacing: 0.18em;
-  color: #4a4a4a;
+  color: #64748B;
 }
 
 .brand-logo-custom-footer {
@@ -140,8 +156,8 @@
 }
 
 .brand-logo-custom-footer .brand-logo-mark {
-  background: transparent;
-  border: 2px solid #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.3);
 }
 
 .brand-logo-custom-footer .brand-logo-mark svg {
@@ -154,7 +170,7 @@
 }
 
 .brand-logo-custom-footer .brand-logo-copy strong span {
-  color: #ff4b52;
+  color: #FCD34D;
 }
 
 .brand-logo-text {
@@ -189,7 +205,7 @@ nav {
 }
 
 nav a {
-  color: #1c1c1c;
+  color: #ffffff;
   text-decoration: none;
   font-weight: 600;
   padding: 0.55rem 0.8rem;
@@ -198,23 +214,25 @@ nav a {
 }
 
 nav a:hover {
-  background: #ffe8e9;
-  color: var(--accent);
+  background: rgba(255, 255, 255, 0.15);
+  color: #FCD34D;
 }
 
 .header-contact-link {
   justify-self: end;
   text-decoration: none;
-  font-weight: 600;
-  padding: 0.55rem 0.85rem;
+  font-weight: 700;
+  padding: 0.55rem 1rem;
   border-radius: 10px;
+  background: var(--accent);
   border: 1.6px solid var(--accent);
-  color: var(--accent);
+  color: #0F172A;
   transition: all 0.25s ease;
 }
 
 .header-contact-link:hover {
-  background: var(--accent);
+  background: #D97706;
+  border-color: #D97706;
   color: #ffffff;
 }
 
@@ -235,9 +253,13 @@ nav a:hover {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(6, 20, 34, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 23, 42, 0.62) 0%,
+    rgba(29, 78, 216, 0.28) 100%
+  );
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   z-index: 0;
   pointer-events: none;
 }
@@ -261,7 +283,7 @@ nav a:hover {
   letter-spacing: 0.14em;
   font-size: 0.76rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.88);
+  color: #FCD34D;
 }
 
 .hero-title {
@@ -355,7 +377,7 @@ nav a:hover {
 
 .action-card:hover {
   transform: translateY(-3px);
-  background: #0b2a4b;
+  filter: brightness(1.12);
   border-color: rgba(255, 255, 255, 0.95);
   color: #ffffff;
   filter: saturate(1.05);
@@ -386,19 +408,56 @@ nav a:hover {
 }
 
 .action-call {
-  background: #43b960;
+  background: #ffffff;
+  border-color: #cccccc;
+  color: #000000;
+}
+
+.action-call:hover {
+  background: #f0f0f0;
+  border-color: #bbbbbb;
+}
+
+.action-call .action-icon {
+  color: #000000;
 }
 
 .action-quote {
-  background: #1aa1cb;
+  background: #008CBA;
+  border-color: #008CBA;
+  color: #ffffff;
+}
+
+.action-quote:hover {
+  background: #0079a3;
+  border-color: #0079a3;
 }
 
 .action-book {
-  background: #f57921;
+  background: #f44336;
+  border-color: #f44336;
+  color: #ffffff;
+}
+
+.action-book:hover {
+  background: #e53935;
+  border-color: #e53935;
 }
 
 .action-airport {
-  background: #4a82e6;
+  background: #e7e7e7;
+  border-color: #cccccc;
+  color: #000000;
+}
+
+.action-airport:hover {
+  background: #d4d4d4;
+  border-color: #bbbbbb;
+  color: #000000;
+}
+
+.action-airport .action-icon {
+  color: #000000;
 }
 
 .content-section {
@@ -406,7 +465,7 @@ nav a:hover {
 }
 
 .experience-band {
-  background: #f0f1f3;
+  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
   padding: 3.2rem 0;
 }
 
@@ -416,7 +475,7 @@ nav a:hover {
   text-transform: uppercase;
   font-size: 0.96rem;
   letter-spacing: 0.1em;
-  color: #2a2c31;
+  color: #BFDBFE;
   font-weight: 700;
 }
 
@@ -425,7 +484,7 @@ nav a:hover {
   text-align: center;
   font-size: clamp(1.35rem, 3vw, 2.2rem);
   text-transform: uppercase;
-  color: #16181d;
+  color: #ffffff;
   letter-spacing: 0.01em;
 }
 
@@ -436,7 +495,7 @@ nav a:hover {
 }
 
 .experience-card {
-  background: linear-gradient(145deg, #15171d, #1e2027);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 4px;
   padding: 1.8rem 1.2rem;
   text-align: center;
@@ -444,12 +503,13 @@ nav a:hover {
   display: grid;
   align-content: center;
   justify-items: center;
-  border: 1px solid #2a2d36;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(4px);
 }
 
 .experience-card-featured {
-  background: #d9d84d;
-  border-color: #d9d84d;
+  background: #F59E0B;
+  border-color: #F59E0B;
 }
 
 .experience-number {
@@ -457,21 +517,21 @@ nav a:hover {
   font-size: clamp(2.25rem, 5vw, 3.2rem);
   line-height: 1;
   font-weight: 800;
-  color: #dfe23f;
+  color: #FCD34D;
 }
 
 .experience-card-featured .experience-number {
-  color: #15171d;
+  color: #0F172A;
 }
 
 .experience-card-label {
   margin: 0.7rem 0 0;
   font-size: 1.02rem;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .experience-card-featured .experience-card-label {
-  color: #141414;
+  color: #0F172A;
 }
 
 .section-tag {
@@ -521,9 +581,9 @@ nav a:hover {
   margin: 0.6rem 0 0;
   padding: 1.05rem 1.15rem 1.05rem 2rem;
   border-radius: 12px;
-  border: 1px solid #e4e8ee;
-  background: #f9fbfe;
-  color: #232323;
+  border: 1px solid #BFDBFE;
+  background: #EFF6FF;
+  color: #1E293B;
   line-height: 1.8;
 }
 
@@ -535,15 +595,15 @@ nav a:hover {
 .about-card {
   background: #ffffff;
   border-radius: 12px;
-  border: 1px solid #e7ebf1;
+  border: 1px solid #BFDBFE;
   padding: 1.1rem;
-  box-shadow: 0 12px 24px rgba(10, 24, 40, 0.08);
+  box-shadow: 0 12px 24px rgba(29, 78, 216, 0.08);
 }
 
 .about-card h3 {
   margin: 0;
   font-size: 1.08rem;
-  color: #111111;
+  color: #1E3A8A;
 }
 
 .about-card p {
@@ -561,7 +621,7 @@ nav a:hover {
 }
 
 .services {
-  background: #f4f6f9;
+  background: #EFF6FF;
 }
 
 .services-sub {
@@ -578,25 +638,59 @@ nav a:hover {
 
 .svc-card {
   background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid #e5e9f0;
+  border-radius: 16px;
+  border: none;
   overflow: hidden;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 20px rgba(29, 78, 216, 0.08);
+  transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.38s ease;
   display: flex;
   flex-direction: column;
+  position: relative;
+}
+
+.svc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #1D4ED8, #F59E0B);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.38s ease;
+  z-index: 2;
+}
+
+.svc-card:hover::before {
+  transform: scaleX(1);
 }
 
 .svc-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.13);
+  transform: translateY(-10px) scale(1.015);
+  box-shadow: 0 28px 52px rgba(29, 78, 216, 0.18);
 }
 
 .svc-img-slot {
   width: 100%;
   height: 200px;
   overflow: hidden;
-  background: #e5e9f0;
+  background: #DBEAFE;
+  position: relative;
+}
+
+.svc-img-slot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(29, 78, 216, 0.35) 100%);
+  opacity: 0;
+  transition: opacity 0.38s ease;
+  pointer-events: none;
+}
+
+.svc-card:hover .svc-img-slot::after {
+  opacity: 1;
 }
 
 .svc-img {
@@ -604,23 +698,41 @@ nav a:hover {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.35s ease;
+  transition: transform 0.5s ease;
 }
 
 .svc-card:hover .svc-img {
-  transform: scale(1.05);
+  transform: scale(1.1);
 }
 
 .svc-body {
-  padding: 0.85rem 0.9rem 1rem;
+  padding: 1rem 1rem 1.1rem;
   flex: 1;
 }
 
 .svc-body h3 {
   margin: 0;
-  font-size: 0.96rem;
-  color: #111111;
+  font-size: 0.97rem;
+  color: #1E3A8A;
   font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.svc-body h3::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1D4ED8, #F59E0B);
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.svc-card:hover .svc-body h3::before {
+  transform: scale(1.5);
 }
 
 .svc-body p {
@@ -635,7 +747,7 @@ nav a:hover {
 }
 
 .airport-section {
-  background: #f7f9fc;
+  background: #F0F9FF;
 }
 
 .airport-hero {
@@ -650,7 +762,7 @@ nav a:hover {
   border-radius: 14px;
   overflow: hidden;
   min-height: 340px;
-  box-shadow: 0 14px 30px rgba(10, 24, 40, 0.14);
+  box-shadow: 0 14px 30px rgba(29, 78, 216, 0.14);
 }
 
 .airport-hero-image {
@@ -662,15 +774,15 @@ nav a:hover {
 
 .airport-hero-content {
   background: #ffffff;
-  border: 1px solid #e4eaf3;
+  border: 1px solid #BFDBFE;
   border-radius: 14px;
   padding: 1.2rem;
-  box-shadow: 0 10px 24px rgba(10, 24, 40, 0.08);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.08);
 }
 
 .airport-hero-content p {
   margin: 0;
-  color: #3e4652;
+  color: #374151;
 }
 
 .airport-hero-content p + p {
@@ -690,9 +802,17 @@ nav a:hover {
 }
 
 .airport-cta {
-  background: #0b2a4b;
-  color: #ffffff;
+  background: var(--accent);
+  color: #0F172A;
+  border: 2px solid var(--accent);
   margin-top: 1rem;
+  transition: all 0.2s ease;
+}
+
+.airport-cta:hover {
+  background: #D97706;
+  border-color: #D97706;
+  color: #ffffff;
 }
 
 .airport-list-grid {
@@ -704,23 +824,71 @@ nav a:hover {
 
 .airport-item {
   background: #ffffff;
-  border: 1px solid #e4eaf3;
+  border: none;
+  border-left: 4px solid #1D4ED8;
   border-radius: 12px;
-  padding: 1rem;
-  box-shadow: 0 8px 20px rgba(10, 24, 40, 0.08);
+  padding: 1.1rem 1rem;
+  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.08);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.airport-item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 0;
+}
+
+.airport-item:hover {
+  transform: translateY(-6px) translateX(3px);
+  border-left-color: #F59E0B;
+  box-shadow: 0 18px 38px rgba(29, 78, 216, 0.16);
+}
+
+.airport-item:hover::before {
+  opacity: 1;
+}
+
+.airport-item h3,
+.airport-item p,
+.airport-item .airport-read-more {
+  position: relative;
+  z-index: 1;
 }
 
 .airport-item h3 {
   margin: 0;
   font-size: 1rem;
-  color: #111111;
+  color: #1E3A8A;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.airport-item h3::before {
+  content: '✈';
+  font-size: 0.85rem;
+  color: #1D4ED8;
+  transition: color 0.25s ease, transform 0.3s ease;
+  display: inline-block;
+}
+
+.airport-item:hover h3::before {
+  color: #F59E0B;
+  transform: translateX(3px) rotate(-10deg);
 }
 
 .airport-item p {
   margin: 0.55rem 0 0;
   font-size: 0.86rem;
   line-height: 1.6;
-  color: #4a5563;
+  color: #4B5563;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -731,22 +899,23 @@ nav a:hover {
   display: block;
   width: 100%;
   margin-top: 0.8rem;
-  background: #0b2a4b;
+  background: #1D4ED8;
   color: #ffffff;
   text-decoration: none;
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0.02em;
   padding: 0.55rem 0.85rem;
-  border-radius: 0;
-  border: 1px solid #0b2a4b;
+  border-radius: 8px;
+  border: 1px solid #1D4ED8;
   text-align: center;
   transition: all 0.2s ease;
 }
 
 .airport-read-more:hover {
-  background: #ffffff;
-  color: #0b2a4b;
+  background: var(--accent);
+  color: #0F172A;
+  border-color: var(--accent);
 }
 
 .airport-details-main {
@@ -799,22 +968,22 @@ nav a:hover {
 
 .svc-details-body {
   background: #ffffff;
-  border: 1px solid #e4eaf3;
+  border: 1px solid #BFDBFE;
   border-radius: 14px;
   padding: 1.4rem;
-  box-shadow: 0 8px 20px rgba(10, 24, 40, 0.07);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.07);
   font-size: 0.97rem;
   line-height: 1.72;
-  color: #3e4652;
+  color: #374151;
 }
 
 .airport-back-btn {
   display: inline-block;
   margin-top: 0.7rem;
   text-decoration: none;
-  background: #0b2a4b;
+  background: #1D4ED8;
   color: #ffffff;
-  border: 1px solid #0b2a4b;
+  border: 2px solid #1D4ED8;
   border-radius: 999px;
   font-weight: 700;
   font-size: 0.82rem;
@@ -824,8 +993,9 @@ nav a:hover {
 }
 
 .airport-back-btn:hover {
-  background: #ffffff;
-  color: #0b2a4b;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0F172A;
 }
 
 .airport-details-title {
@@ -843,23 +1013,23 @@ nav a:hover {
 
 .airport-details-item {
   background: #ffffff;
-  border: 1px solid #e4eaf3;
+  border: 1px solid #BFDBFE;
   border-radius: 12px;
   padding: 1rem;
-  box-shadow: 0 8px 20px rgba(10, 24, 40, 0.08);
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.08);
 }
 
 .airport-details-item h2 {
   margin: 0;
   font-size: 1.05rem;
-  color: #111111;
+  color: #1E3A8A;
 }
 
 .airport-details-item p {
   margin: 0.55rem 0 0;
   font-size: 0.9rem;
   line-height: 1.62;
-  color: #445062;
+  color: #4B5563;
 }
 
 .contact {
@@ -869,19 +1039,19 @@ nav a:hover {
 .contact-panel {
   margin-top: 1rem;
   background: #ffffff;
-  color: #0f1724;
+  color: #0F172A;
   padding: 1.2rem;
   border-radius: 16px;
-  border: 1px solid #dfe6f0;
+  border: 1px solid #BFDBFE;
   display: grid;
   grid-template-columns: 1.2fr 1fr;
   gap: 1rem;
   align-items: stretch;
-  box-shadow: 0 14px 30px rgba(10, 24, 40, 0.09);
+  box-shadow: 0 14px 30px rgba(29, 78, 216, 0.09);
 }
 
 .contact-primary {
-  background: linear-gradient(135deg, #0f2746, #143864);
+  background: linear-gradient(135deg, #1E3A8A, #1D4ED8);
   border-radius: 14px;
   padding: 1rem;
   display: grid;
@@ -903,7 +1073,7 @@ nav a:hover {
 .contact-call-icon svg {
   width: 46px;
   height: 46px;
-  fill: #0b2a4b;
+  fill: #1E3A8A;
 }
 
 .contact-main-copy {
@@ -922,22 +1092,23 @@ nav a:hover {
   margin-top: 0.5rem;
   font-size: 1.18rem;
   font-weight: 800;
-  color: #111111;
+  color: #0F172A;
   text-decoration: none;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: #FCD34D;
+  border: 1px solid #F59E0B;
   border-radius: 999px;
   padding: 0.5rem 0.9rem;
+  transition: all 0.2s ease;
 }
 
 .contact-phone-link:hover {
-  background: #ffffff;
-  color: #0b2a4b;
+  background: #F59E0B;
+  color: #0F172A;
 }
 
 .contact-note {
   margin: 0.55rem 0 0;
-  color: #ffffff;
+  color: #BFDBFE;
   font-size: 0.88rem;
 }
 
@@ -954,8 +1125,8 @@ nav a:hover {
 
 .contact-method-card {
   margin: 0;
-  background: #f6f9fc;
-  border: 1px solid #dee8f3;
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
   border-radius: 12px;
   padding: 0.75rem 0.8rem;
   min-height: 82px;
@@ -968,13 +1139,13 @@ nav a:hover {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-weight: 700;
-  color: #4d6078;
+  color: #1D4ED8;
 }
 
 .contact-method-card a,
 .contact-method-card p {
   margin: 0.35rem 0 0;
-  color: #102338;
+  color: #0F172A;
   font-size: 0.96rem;
   font-weight: 700;
   text-decoration: none;
@@ -983,21 +1154,25 @@ nav a:hover {
 }
 
 .contact-method-card a:hover {
-  color: #0b4f8f;
+  color: #1D4ED8;
   text-decoration: underline;
 }
 
 .site-footer {
-  background: #000000;
-  color: #f2f2f2;
-  padding: 2.9rem 0 1rem;
-  border-top: 3px solid var(--accent);
+  background: #0F172A;
+  color: #94A3B8;
+  padding: 0;
+  border-top: 4px solid var(--accent);
+}
+
+.footer-top {
+  padding: 3.2rem 0 2.4rem;
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.25fr 0.8fr 0.8fr;
-  gap: 2rem;
+  grid-template-columns: 1.5fr 1fr 1fr 1.1fr;
+  gap: 2.4rem;
   align-items: start;
 }
 
@@ -1007,73 +1182,185 @@ nav a:hover {
 }
 
 .footer-brand-link {
-  padding: 0.45rem 0.6rem;
+  padding: 0;
   border-radius: 12px;
   background: transparent;
   border: 0;
   width: fit-content;
   box-shadow: none;
+  display: inline-block;
 }
 
 .footer-brand-block p {
-  max-width: 440px;
+  max-width: 300px;
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  color: #94A3B8;
+  line-height: 1.65;
+}
+
+.footer-social-row {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+}
+
+.footer-social-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none !important;
+  transition: all 0.2s ease;
+  margin-top: 0 !important;
+}
+
+.footer-social-btn:hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  padding-left: 0 !important;
+}
+
+.footer-social-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: #94A3B8;
+}
+
+.footer-social-btn:hover svg {
+  fill: #0F172A;
+}
+
+.footer-link-group {
+  display: flex;
+  flex-direction: column;
 }
 
 .footer-link-group h4 {
-  margin-bottom: 0.6rem;
-  display: inline;
-  border: 0;
-  border-radius: 0;
-  padding: 0;
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-color: #d61f26;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  margin: 0 0 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #F1F5F9;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 0.55rem;
+  display: block;
+  text-decoration: none;
+  text-underline-offset: 0;
 }
 
 .site-footer h3,
 .site-footer h4 {
-  color: #ffffff;
+  color: #F1F5F9;
   margin: 0;
 }
 
 .site-footer a {
-  color: #efefef;
+  color: #94A3B8;
   text-decoration: none;
   display: block;
   margin-top: 0.5rem;
+  font-size: 0.9rem;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+  padding-left: 4px;
 }
 
 .footer-contact-item {
   display: flex !important;
   align-items: center;
   gap: 0.55rem;
+  margin-top: 0.55rem;
+}
+
+.footer-contact-item:hover {
+  padding-left: 0 !important;
 }
 
 .footer-contact-icon {
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
   display: inline-grid;
   place-items: center;
   flex-shrink: 0;
 }
 
 .footer-contact-icon svg {
-  width: 12px;
-  height: 12px;
-  fill: #ffffff;
+  width: 14px;
+  height: 14px;
+  fill: var(--accent);
 }
 
-.site-footer a:hover {
-  color: #ff4c52;
+.footer-hours-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.38rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.83rem;
+  margin: 0;
+}
+
+.footer-hours-item:last-child {
+  border-bottom: 0;
+}
+
+.footer-hours-day {
+  color: #CBD5E1;
+  font-weight: 600;
+}
+
+.footer-hours-time {
+  color: #FCD34D;
+  font-weight: 600;
 }
 
 .site-footer p {
   margin: 0.55rem 0 0;
   line-height: 1.7;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1rem 0;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.footer-bottom-links a {
+  display: inline;
+  font-size: 0.8rem;
+  color: #64748B;
+  text-decoration: none;
+  margin: 0;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+
+.footer-bottom-links a:hover {
+  color: var(--accent);
+  padding-left: 0;
 }
 
 .floating-contact {
@@ -1119,7 +1406,7 @@ nav a:hover {
 }
 
 .floating-call {
-  background: #d61f26;
+  background: #1D4ED8;
 }
 
 .mobile-call-strip {
@@ -1127,16 +1414,14 @@ nav a:hover {
 }
 
 .copyright {
-  margin: 1.8rem 0 0;
-  text-align: center;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  padding-top: 0.9rem;
+  margin: 0;
   font-size: 0.82rem;
-  color: #efefef;
+  color: #64748B;
+  text-align: left;
 }
 
 .copyright-brand {
-  color: #d61f26;
+  color: var(--accent);
   font-weight: 800;
 }
 
@@ -1364,7 +1649,7 @@ nav a:hover {
     bottom: calc(100% + 8px);
     padding: 0.3rem 0.55rem;
     border-radius: 999px;
-    background: #0f1724;
+    background: #0F172A;
     color: #ffffff;
     font-size: 0.7rem;
     font-weight: 700;
@@ -1385,7 +1670,7 @@ nav a:hover {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.8rem 0.9rem calc(0.8rem + env(safe-area-inset-bottom));
-    background: #d61f26;
+    background: #1D4ED8;
     color: #ffffff;
     text-decoration: none;
     font-weight: 800;
