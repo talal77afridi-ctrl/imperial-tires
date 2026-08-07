@@ -1,1260 +1,1200 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState, useRef } from 'react';
 import './App.css';
 
-const EXPERIENCE_STATS = [
-  { label: 'Taxi Units', value: 100 },
-  { label: 'Years Experience', value: 87, isFeatured: true },
-  { label: 'Happy Clients', value: 100 },
-  { label: 'Membership', value: 100 },
+// ===== EXACT ORIGINAL WEBSITE IMAGE URLs =====
+const LOGO = '/logotires.png';
+
+const HERO_SLIDES = [
+  'https://themes.webdevia.com/tires-wheels/wp-content/uploads/revslider/dark_home/slide-1.jpg',
+  'https://themes.webdevia.com/tires-wheels/wp-content/uploads/revslider/dark_home/slide1.jpg',
 ];
 
-const AIRPORTS = [
+const TIRE_DIAGRAM = 'https://themes.webdevia.com/tires-wheels/wp-content/uploads/revslider/dark_home/tire-sizes.png';
+const ABOUT_IMG = 'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2015/09/pic-1.png';
+
+const BRAND_CATS = [
+  { name: 'DUNLOP',      desc: 'High performance tires for every road',      img: '/images/1956515 R1 Dunlop brand.jpeg' },
+  { name: 'YOKOHAMA',    desc: 'Precision engineering, superior grip',        img: '/images/2055516 Advan DB V553 Yokohama brand.jpeg' },
+  { name: 'BRIDGESTONE', desc: 'World\'s leading tire manufacturer',          img: '/images/2055516 Techno Bridgestone brand.jpeg' },
+  { name: 'CONTINENTAL', desc: 'Safety and innovation in every mile',         img: '/images/2055516 continental brands.jpeg' },
+  { name: 'CHINA',       desc: 'Affordable quality for everyday driving',     img: '/images/1557012 tracmax China brand.jpeg' },
+];
+
+const PRODUCTS = [
+  { id:1,  name:'Dunlop R1 – 155/70/12',           brand:'Dunlop',      img:'/images/1557012 R1 Dunlop brand.jpeg' },
+  { id:2,  name:'Yokohama ES32 – 155/70/12',        brand:'Yokohama',    img:'/images/1557012 Es 32 Yokohama.jpeg' },
+  { id:3,  name:'Bridgestone Techno – 155/70/12',   brand:'Bridgestone', img:'/images/1557012 Techno Bridgestone brand.jpeg' },
+  { id:4,  name:'Continental – 155/70/12',           brand:'Continental', img:'/images/1557012 Continental brands.jpeg' },
+  { id:5,  name:'Tracmax China – 155/70/12',         brand:'China',       img:'/images/1557012 tracmax China brand.jpeg' },
+  { id:6,  name:'Yokohama ES32 – 185/65/15',        brand:'Yokohama',    img:'/images/1856515 ES 32 Yokohama brand.jpeg' },
+  { id:7,  name:'Dunlop R1 – 185/65/15',            brand:'Dunlop',      img:'/images/1856515 R1 Dunlop brand.jpeg' },
+  { id:8,  name:'Bridgestone Techno – 185/65/15',   brand:'Bridgestone', img:'/images/1856515 Techno Bridgestone brand.jpeg' },
+  { id:9,  name:'Tracmax China – 185/65/15',         brand:'China',       img:'/images/1856515 Tracmax china brand.jpeg' },
+  { id:10, name:'Continental – 186/65/15',           brand:'Continental', img:'/images/1866515 continental brand.jpeg' },
+  { id:11, name:'Continental – 195/65/15',           brand:'Continental', img:'/images/1956515 continental brands.jpeg' },
+  { id:12, name:'Dunlop R1 – 195/65/15',            brand:'Dunlop',      img:'/images/1956515 R1 Dunlop brand.jpeg' },
+  { id:13, name:'Tracmax China – 195/65/15',         brand:'China',       img:'/images/1956515 tracmax China brand.jpeg' },
+  { id:14, name:'Bridgestone Techno – 196/65/15',   brand:'Bridgestone', img:'/images/1966515 Techno Bridgestone brand.jpeg' },
+  { id:15, name:'Yokohama Advan DB V553 – 205/55/16', brand:'Yokohama',  img:'/images/2055516 Advan DB V553 Yokohama brand.jpeg' },
+  { id:16, name:'Continental – 205/55/16',           brand:'Continental', img:'/images/2055516 continental brands.jpeg' },
+  { id:17, name:'Bridgestone Techno – 205/55/16',   brand:'Bridgestone', img:'/images/2055516 Techno Bridgestone brand.jpeg' },
+  { id:18, name:'Tracmax China – 205/55/16',         brand:'China',       img:'/images/2055516 Tracmax China brand.jpeg' },
+  { id:19, name:'Yokohama ES32 – 205/65/15',        brand:'Yokohama',    img:'/images/2056515 ES 32 Yokohama.jpeg' },
+  { id:20, name:'Dunlop R1 – 205/65/15',            brand:'Dunlop',      img:'/images/2056515 R1 Dunlop bra.jpeg' },
+];
+
+const WHY_FEATURES = [
   {
-    name: 'Heathrow Airport (LHR)',
-    desc: 'TAXICABS-247 provides reliable and comfortable transfer services to and from Heathrow Airport, ensuring a smooth and stress-free journey. TAXICABS-247 focuses on punctual pickups, professional drivers, and well-maintained vehicles for a premium travel experience. Whether traveling for business or leisure, TAXICABS-247 guarantees dependable airport transportation.',
+    icon: 'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2015/09/icon_1.png',
+    title: '100% Guaranteed Fitment',
+    text: 'Whatever your budget and whatever the size of car you are looking for, we are sure we can help you find what is right for you. To fully appreciate the range of cars we have on offer please visit one of our showrooms.',
   },
   {
-    name: 'Gatwick Airport (LGW)',
-    desc: 'TAXICABS-247 offers efficient and timely taxi services to and from Gatwick Airport, making travel simple and convenient. TAXICABS-247 ensures safe journeys with experienced drivers and comfortable vehicles. Passengers can rely on TAXICABS-247 for hassle-free airport transfers every time.',
+    icon: 'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2015/09/icon_2.png',
+    title: "We're Tire Experts",
+    text: 'Whatever your budget and whatever the size of car you are looking for, we are sure we can help you find what is right for you. To fully appreciate the range of cars we have on offer please visit one of our showrooms.',
   },
   {
-    name: 'Manchester Airport (MAN)',
-    desc: 'TAXICABS-247 provides professional airport transfer services to Manchester Airport with a focus on comfort and reliability. TAXICABS-247 ensures on-time pickups and smooth travel for all passengers. Enjoy a relaxed journey with TAXICABS-247.',
+    icon: 'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2015/09/icon_3.png',
+    title: 'Free Shipping',
+    text: 'Whatever your budget and whatever the size of car you are looking for, we are sure we can help you find what is right for you. To fully appreciate the range of cars we have on offer please visit one of our showrooms.',
   },
   {
-    name: 'Stansted Airport (STN)',
-    desc: 'TAXICABS-247 delivers dependable transfer services to Stansted Airport, ensuring timely and stress-free travel. TAXICABS-247 uses experienced drivers and modern vehicles for a comfortable ride. Travel confidently with TAXICABS-247.',
-  },
-  {
-    name: 'Luton Airport (LTN)',
-    desc: 'TAXICABS-247 offers convenient taxi services to and from Luton Airport with a strong focus on punctuality. TAXICABS-247 ensures a safe and comfortable journey for every passenger. Choose TAXICABS-247 for reliable airport transfers.',
-  },
-  {
-    name: 'Birmingham Airport (BHX)',
-    desc: 'TAXICABS-247 provides smooth and efficient transfers to Birmingham Airport, ensuring a comfortable travel experience. TAXICABS-247 focuses on timely service and customer satisfaction. Passengers can trust TAXICABS-247 for dependable journeys.',
-  },
-  {
-    name: 'Edinburgh Airport (EDI)',
-    desc: 'TAXICABS-247 offers reliable airport transfers to Edinburgh Airport with a focus on comfort and punctuality. TAXICABS-247 ensures smooth pickups and drop-offs for all travelers. Enjoy stress-free travel with TAXICABS-247.',
-  },
-  {
-    name: 'Glasgow Airport (GLA)',
-    desc: 'TAXICABS-247 provides professional transfer services to Glasgow Airport, ensuring safe and timely journeys. TAXICABS-247 delivers comfort and reliability with experienced drivers. Travel easily with TAXICABS-247.',
-  },
-  {
-    name: 'Bristol Airport (BRS)',
-    desc: 'TAXICABS-247 offers dependable taxi services to Bristol Airport, making airport travel simple and convenient. TAXICABS-247 ensures a comfortable and smooth journey. Choose TAXICABS-247 for reliable transfers.',
-  },
-  {
-    name: 'Newcastle Airport (NCL)',
-    desc: 'TAXICABS-247 provides efficient transfer services to Newcastle Airport, ensuring a stress-free travel experience. TAXICABS-247 focuses on safety, comfort, and punctuality. Passengers can rely on TAXICABS-247 every time.',
-  },
-  {
-    name: 'Liverpool John Lennon Airport (LPL)',
-    desc: 'TAXICABS-247 offers reliable airport transfers to Liverpool John Lennon Airport with a focus on comfort and convenience. TAXICABS-247 ensures smooth and timely travel. Enjoy hassle-free journeys with TAXICABS-247.',
-  },
-  {
-    name: 'East Midlands Airport (EMA)',
-    desc: 'TAXICABS-247 provides professional taxi services to East Midlands Airport, ensuring safe and timely transportation. TAXICABS-247 focuses on delivering a smooth and comfortable experience. Travel with confidence using TAXICABS-247.',
-  },
-  {
-    name: 'Aberdeen Airport (ABZ)',
-    desc: 'TAXICABS-247 offers long-distance airport transfer services to Aberdeen Airport with comfort and reliability. TAXICABS-247 ensures a safe and relaxing journey for all passengers. Trust TAXICABS-247 for dependable travel.',
-  },
-  {
-    name: 'Belfast International Airport (BFS)',
-    desc: 'TAXICABS-247 provides efficient and reliable transfers to Belfast International Airport, ensuring a smooth travel experience. TAXICABS-247 focuses on punctual service and passenger comfort. Choose TAXICABS-247 for stress-free journeys.',
-  },
-  {
-    name: 'London City Airport (LCY)',
-    desc: 'TAXICABS-247 offers convenient taxi services to London City Airport with a focus on speed and reliability. TAXICABS-247 ensures timely pickups and comfortable rides. Travel easily with TAXICABS-247.',
+    icon: 'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2015/09/icon_5.png',
+    title: '24/7 Support',
+    text: 'Whatever your budget and whatever the size of car you are looking for, we are sure we can help you find what is right for you. To fully appreciate the range of cars we have on offer please visit one of our showrooms.',
   },
 ];
 
-const SERVICES = [
+const BLOG_POSTS = [
   {
-    title: 'Airport Transfers',
-    img: 'Airport Transfers.jpg',
-    desc: 'TAXICABS-247 provides reliable and on-time airport transfer services in Edinburgh, ensuring passengers reach their destination without any stress or delay. TAXICABS-247 focuses on comfort, punctuality, and a smooth travel experience for both arrivals and departures. With professional drivers, well-maintained vehicles, and real-time flight tracking, TAXICABS-247 makes airport journeys easy, safe, and dependable for every traveler.',
+    id:1,
+    img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=900&q=80',
+    date: 'January 15, 2025',
+    author: 'Imperial Tyres',
+    category: 'Tire Tips',
+    title: 'How to Choose the Right Tire Size for Your Car',
+    excerpt: 'Choosing the wrong tire size can affect your car\'s handling, fuel efficiency and safety. Learn how to read the sidewall and pick the perfect fit for your vehicle.',
+    content: [
+      { type:'p', text:'Picking the correct tire size is one of the most important decisions you can make for your vehicle. The right size ensures proper handling, braking performance, fuel efficiency and overall safety — especially on Pakistan\'s diverse road conditions.' },
+      { type:'h3', text:'How to Read the Tire Sidewall' },
+      { type:'p', text:'Every tire has a size code printed on the sidewall. For example: 185/65 R15. Here\'s what each number means:' },
+      { type:'list', items:[
+        '185 — Tire width in millimetres (wider = more grip)',
+        '65 — Aspect ratio (sidewall height as % of width)',
+        'R — Radial construction (standard for all modern cars)',
+        '15 — Rim diameter in inches',
+      ]},
+      { type:'h3', text:'Why the Right Size Matters' },
+      { type:'p', text:'Using the wrong size can cause the speedometer to read incorrectly, affect suspension geometry and even void your vehicle warranty. Always stick to the manufacturer\'s recommended size unless advised by a professional.' },
+      { type:'h3', text:'Popular Sizes at Imperial Tyres #1' },
+      { type:'p', text:'At our shop in Saddar Rawalpindi, we stock the most popular sizes for common Pakistani vehicles including Suzuki Mehran, Alto, Cultus, Honda City, Civic, Toyota Corolla and more. Come in or call 0300-3456447 for advice on the right size for your car.' },
+      { type:'tip', text:'Tip: Always replace tires in pairs (both fronts or both rears) to maintain balanced handling and even wear.' },
+    ],
   },
   {
-    title: 'Free Child & Baby Seats',
-    img: 'Free Child & Baby Seats.jpg',
-    desc: 'TAXICABS-247 offers free child and baby seat facilities in Edinburgh to ensure safe and secure travel for families with young children. TAXICABS-247 prioritizes passenger safety by providing properly fitted seats for infants and kids of all ages. Families can enjoy comfortable and worry-free journeys knowing TAXICABS-247 takes extra care of their safety needs.',
+    id:2,
+    img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=80',
+    date: 'March 5, 2025',
+    author: 'Imperial Tyres',
+    category: 'Maintenance',
+    title: 'Top 5 Signs Your Tires Need Immediate Replacement',
+    excerpt: 'Worn-out tires are a major safety hazard on Pakistani roads. Here are the 5 warning signs every driver should know before it\'s too late.',
+    content: [
+      { type:'p', text:'Tires are the only part of your car that contacts the road. Worn or damaged tires dramatically increase your risk of accidents, especially on Rawalpindi\'s wet roads in monsoon season. Here are 5 warning signs you must never ignore.' },
+      { type:'h3', text:'1. Tread Depth Below 2mm' },
+      { type:'p', text:'The legal minimum tread depth is 1.6mm, but we recommend replacing at 2mm. Use a coin to test — if you can see the top of the coin above the tread, it\'s time for new tires.' },
+      { type:'h3', text:'2. Visible Cracks or Bulges' },
+      { type:'p', text:'Sidewall cracks or bulges indicate the internal structure is failing. A bulge means a blowout could happen at any moment — replace the tire immediately.' },
+      { type:'h3', text:'3. Vibration While Driving' },
+      { type:'p', text:'Unusual vibration through the steering wheel can indicate uneven tire wear, imbalanced wheels or internal tire damage. Get it checked right away.' },
+      { type:'h3', text:'4. Frequent Punctures' },
+      { type:'p', text:'If you\'re getting punctures more often than normal, the tread is too worn to protect against road hazards. It\'s more cost-effective to replace the tire than keep repairing it.' },
+      { type:'h3', text:'5. Tires Are Over 5 Years Old' },
+      { type:'p', text:'Even if a tire looks fine, rubber degrades over time. After 5 years, have them inspected annually. After 10 years, replace them regardless of appearance.' },
+      { type:'tip', text:'Visit Imperial Tyres #1 at Kashmir Road Shop 128-B, Saddar Rawalpindi for a free visual tire inspection. Call 0300-3456447.' },
+    ],
   },
   {
-    title: 'Meet & Greet Service',
-    img: 'Meet & Greet Service.jpg',
-    desc: 'TAXICABS-247 provides a professional meet & greet service at Edinburgh airport where drivers warmly welcome passengers upon arrival. TAXICABS-247 assists with luggage handling and guides passengers smoothly to their vehicles without any confusion. This service ensures a stress-free, friendly, and welcoming airport experience with TAXICABS-247.',
-  },
-  {
-    title: '24/7 Taxi Service',
-    img: '247 Taxi Service.jfif',
-    desc: 'TAXICABS-247 operates a 24/7 taxi service in Edinburgh, allowing passengers to book rides at any time of the day or night. TAXICABS-247 ensures that transportation is always available, whether it\'s early morning or late night travel. With round-the-clock service and quick response times, TAXICABS-247 provides maximum convenience and reliability.',
-  },
-  {
-    title: 'Executive & Business Travel',
-    img: 'Executive & Business Travel.webp',
-    desc: 'TAXICABS-247 offers premium executive and business travel services in Edinburgh designed for corporate clients and professionals. TAXICABS-247 ensures privacy, comfort, and high-quality service for meetings, conferences, and official trips. Business travelers rely on TAXICABS-247 for punctual, smooth, and professional travel experiences every time.',
-  },
-  {
-    title: 'City-to-City Transfers',
-    img: 'City-to-City Transfers.jpg',
-    desc: 'TAXICABS-247 provides reliable city-to-city transfer services from Edinburgh, making intercity travel simple, smooth, and comfortable. TAXICABS-247 ensures safe long-distance journeys with experienced drivers and well-maintained vehicles. Passengers can travel between cities with confidence, enjoying a relaxed and hassle-free ride.',
-  },
-  {
-    title: 'Minibus & Group Travel',
-    img: 'Minibus & Group Travel.jpg',
-    desc: 'TAXICABS-247 offers spacious minibus and group travel services in Edinburgh, perfect for families, events, and group tours. TAXICABS-247 provides comfortable seating, extra space, and convenience for multiple passengers and luggage. Group travel becomes easy, organized, and enjoyable with TAXICABS-247.',
-  },
-  {
-    title: 'Wheelchair Accessible Vehicles',
-    img: 'Wheelchair Accessible.webp',
-    desc: 'TAXICABS-247 provides wheelchair accessible vehicles in Edinburgh to ensure inclusive and comfortable travel for all passengers. TAXICABS-247 is committed to supporting passengers with mobility needs through specially designed and equipped vehicles. Everyone can travel safely, comfortably, and independently with TAXICABS-247.',
-  },
-  {
-    title: 'Pet-Friendly Taxi Service',
-    img: 'Pet-Friendly Service.jpg',
-    desc: 'TAXICABS-247 offers pet-friendly taxi services in Edinburgh, allowing passengers to travel with their pets comfortably. TAXICABS-247 ensures a safe, clean, and relaxed environment for both passengers and their furry companions. Pet owners can travel easily without any worries using TAXICABS-247.',
-  },
-  {
-    title: 'Courier & Parcel Delivery',
-    img: 'Courier & Parcel Delivery.webp',
-    desc: 'TAXICABS-247 provides fast and secure courier and parcel delivery services in Edinburgh for both personal and business needs. TAXICABS-247 ensures safe handling and timely delivery of packages across the city. Customers trust TAXICABS-247 for quick, reliable, and efficient delivery solutions.',
-  },
-  {
-    title: 'Long Distance Journeys',
-    img: 'Long Distance Journeys.webp',
-    desc: 'TAXICABS-247 offers long-distance travel services from Edinburgh with comfort and safety as top priorities. TAXICABS-247 uses experienced drivers to ensure smooth and enjoyable journeys over long routes. Passengers can relax and enjoy stress-free travel with dependable service.',
-  },
-  {
-    title: 'Easy Online Booking',
-    img: 'Easy Online Booking.png',
-    desc: 'TAXICABS-247 provides an easy online booking system in Edinburgh, making ride reservations quick and simple. TAXICABS-247 allows customers to book taxis within minutes through a user-friendly platform. Convenience, speed, and ease of use are the main focus of TAXICABS-247.',
-  },
-  {
-    title: 'Secure Online Payments',
-    img: 'Secure Online Payments.jpg',
-    desc: 'TAXICABS-247 supports secure online payment options in Edinburgh for safe and hassle-free transactions. TAXICABS-247 ensures all payments are protected with advanced security systems and encryption. Customers can pay easily and confidently without any concerns.',
-  },
-  {
-    title: 'Extra Luggage Transfers',
-    img: 'Extra Luggage Transfers.jpg',
-    desc: 'TAXICABS-247 accommodates extra luggage in Edinburgh, making travel easier for passengers with heavy or additional baggage. TAXICABS-247 provides vehicles with sufficient space to handle all luggage needs comfortably. Passengers can travel stress-free without worrying about space.',
-  },
-  {
-    title: 'Flight Monitoring & Delay Tracking',
-    img: 'Flight Monitoring.jpg',
-    desc: 'TAXICABS-247 offers real-time flight monitoring in Edinburgh to adjust pickup times according to delays or early arrivals. TAXICABS-247 ensures drivers are always updated with flight schedules for smooth coordination. This service guarantees a stress-free and perfectly timed airport pickup experience.',
+    id:3,
+    img: 'https://images.unsplash.com/photo-1612825173281-9a193378527e?w=900&q=80',
+    date: 'May 20, 2025',
+    author: 'Imperial Tyres',
+    category: 'Brand Guide',
+    title: 'Dunlop vs Yokohama vs Bridgestone — Which is Best for Pakistan?',
+    excerpt: 'We compare the top tire brands available at Imperial Tyres #1 to help you decide which brand suits your car, budget and driving conditions in Rawalpindi.',
+    content: [
+      { type:'p', text:'We stock all three of these top international tire brands at Imperial Tyres #1. Each has its own strengths depending on your vehicle, budget and the type of driving you do in Pakistan.' },
+      { type:'h3', text:'Dunlop R1 — Best All-Rounder' },
+      { type:'p', text:'Dunlop is one of the most trusted brands in Pakistan. The R1 range offers excellent wet and dry grip, a comfortable ride and good longevity at a competitive price point. Available in sizes 155/70/12, 185/65/15, 195/65/15 and 205/65/15 at our shop.' },
+      { type:'h3', text:'Yokohama ES32 & Advan DB V553 — Best for Performance' },
+      { type:'p', text:'Yokohama tires deliver superior handling and a quieter ride. The ES32 is ideal for everyday city driving while the Advan DB V553 suits drivers who want better cornering and highway stability. Great choice for Honda Civic, Corolla and City owners.' },
+      { type:'h3', text:'Bridgestone Techno — Best Build Quality' },
+      { type:'p', text:'Bridgestone is the world\'s largest tire manufacturer for good reason. The Techno range offers outstanding durability, heat resistance and consistent performance in both urban and motorway driving conditions. Excellent for long-distance drivers on Motorway M-2.' },
+      { type:'h3', text:'Our Recommendation' },
+      { type:'p', text:'For most Pakistani drivers on a mid-range budget, Dunlop R1 gives the best value. For those who want premium performance, go with Yokohama. For maximum durability, Bridgestone Techno is the top choice.' },
+      { type:'tip', text:'Not sure which brand is right for your car? Call us at 0300-3456447 or WhatsApp and we\'ll give you honest advice at no charge.' },
+    ],
   },
 ];
 
-const getAirportSlug = (name) =>
-  name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+const TEAM = [
+  { name:'John Maxwell', role:'CEO & Founder', img:'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2016/05/founder-1.jpg' },
+  { name:'Jessica Walker', role:'Sales Manager', img:'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2016/05/founder-2.jpg' },
+  { name:'Mark Thompson', role:'Lead Mechanic', img:'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2016/05/founder-3.jpg' },
+  { name:'Sarah Collins', role:'Customer Support', img:'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2016/06/founder-4-1.jpg' },
+];
 
-const findAirportBySlug = (slug) =>
-  AIRPORTS.find((airport) => getAirportSlug(airport.name) === slug);
+const NAV_ITEMS = [
+  { label: 'HOME', href: '#' },
+  { label: 'ABOUT US', href: '#about' },
+  { label: 'SERVICES', href: '#', drop: [
+    { label: 'Wheels & Tire Protection',            page: 'svc-protection' },
+    { label: 'Tire Rotation Services',              page: 'svc-rotation' },
+    { label: 'Tire Alignment Services',             page: 'svc-alignment' },
+    { label: 'Roadside Assistance',                 page: 'svc-roadside' },
+    { label: 'Tire & Wheel Service Coupons',        page: 'svc-coupons' },
+  ]},
+  { label: 'BLOG', href: '#blog' },
+  { label: 'PAGES', href: '#', drop: [
+    { label: 'About Us',    page: 'page-about' },
+    { label: 'Our Team',    page: 'page-team' },
+    { label: 'FAQ',         page: 'page-faq' },
+    { label: 'Testimonials',page: 'page-testimonials' },
+  ]},
+  { label: 'SHOP', href: '#products' },
+  { label: 'CONTACT US', href: '#contact' },
+];
 
-const getServiceSlug = (title) =>
-  title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+const TIRE_WIDTHS = [155,165,175,185,195,205,215,225,235,245,255,265];
+const ASPECT_RATIOS = [35,40,45,50,55,60,65,70,75,80];
+const RIM_SIZES = [12,13,14,15,16,17,18,19,20];
 
-const findServiceBySlug = (slug) =>
-  SERVICES.find((svc) => getServiceSlug(svc.title) === slug);
-
-function App() {
-  const [experienceValues, setExperienceValues] = useState(
-    EXPERIENCE_STATS.map(() => 0)
-  );
-  const [activeHash, setActiveHash] = useState(window.location.hash || '#home');
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const isAirportDetailsPage = activeHash.startsWith('#/airport-details/');
-  const selectedAirportSlug = activeHash.replace('#/airport-details/', '');
-  const selectedAirport = findAirportBySlug(selectedAirportSlug);
-
-  const isServiceDetailsPage = activeHash.startsWith('#/service-details/');
-  const selectedServiceSlug = activeHash.replace('#/service-details/', '');
-  const selectedService = findServiceBySlug(selectedServiceSlug);
-
+// ===== COUNTER =====
+function useCounter(target, active) {
+  const [count, setCount] = useState(0);
   useEffect(() => {
-    const durationMs = 1400;
-    const steps = 45;
-    let currentStep = 0;
+    if (!active) return;
+    let cur = 0;
+    const step = target / (1800 / 16);
+    const t = setInterval(() => {
+      cur += step;
+      if (cur >= target) { setCount(target); clearInterval(t); }
+      else setCount(Math.floor(cur));
+    }, 16);
+    return () => clearInterval(t);
+  }, [target, active]);
+  return count;
+}
 
-    const timer = window.setInterval(() => {
-      currentStep += 1;
+export default function App() {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileDropOpen, setMobileDropOpen] = useState({});
+  const [tireWidth, setTireWidth] = useState('155');
+  const [aspectRatio, setAspectRatio] = useState('70');
+  const [rimSize, setRimSize] = useState('12');
+  const [finderResults, setFinderResults] = useState(null);
+  const [finderDrop, setFinderDrop] = useState(null); // 'width'|'ratio'|'rim'
+  const [showScrollTop, setShowScrollTop] = useState(false);
+  const [statsActive, setStatsActive] = useState(false);
+  const statsRef = useRef(null);
 
-      setExperienceValues(
-        EXPERIENCE_STATS.map((stat) =>
-          Math.min(stat.value, Math.round((stat.value * currentStep) / steps))
-        )
-      );
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef(null);
+  const [vidIdx, setVidIdx] = useState(0);
+  const [vidPlaying, setVidPlaying] = useState(false);
+  const videoRef = useRef(null);
+  const [quickView, setQuickView] = useState(null);
+  const [currentPage, setCurrentPage] = useState(null);
+  const [blogPost, setBlogPost] = useState(null); // holds full blog post object
 
-      if (currentStep >= steps) {
-        window.clearInterval(timer);
-      }
-    }, durationMs / steps);
+  const c1 = useCounter(1500, statsActive);
+  const c2 = useCounter(500, statsActive);
+  const c3 = useCounter(25, statsActive);
+  const c4 = useCounter(48, statsActive);
 
-    return () => window.clearInterval(timer);
+  // Stats observer
+  useEffect(() => {
+    const el = statsRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setStatsActive(true); }, { threshold: 0.3 });
+    obs.observe(el);
+    return () => obs.disconnect();
   }, []);
 
+  // Scroll-to-top
   useEffect(() => {
-    const handleHashChange = () => {
-      setActiveHash(window.location.hash || '#home');
-      setIsMenuOpen(false);
-    };
-
-    window.addEventListener('hashchange', handleHashChange);
-
-    return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-    };
+    const fn = () => setShowScrollTop(window.scrollY > 400);
+    window.addEventListener('scroll', fn);
+    return () => window.removeEventListener('scroll', fn);
   }, []);
 
-  useEffect(() => {
-    if (
-      activeHash.startsWith('#/airport-details/') ||
-      activeHash.startsWith('#/service-details/')
-    ) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return undefined;
-    }
-
-    if (activeHash === '#airport' || activeHash === '#services') {
-      const sectionId = activeHash.replace('#', '');
-      const timer = window.setTimeout(() => {
-        const section = document.getElementById(sectionId);
-
-        if (section) {
-          section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }, 0);
-
-      return () => window.clearTimeout(timer);
-    }
-
-    return undefined;
-  }, [activeHash]);
-
-  const renderBrandLogo = (isFooter = false) => (
-    <span className={`brand-logo-custom ${isFooter ? 'brand-logo-custom-footer' : ''}`} aria-hidden="true">
-      <img
-        src={`${process.env.PUBLIC_URL}/Taxi-Cabs-247.webp`}
-        alt="TAXICABS-247"
-        className={`brand-logo-img ${isFooter ? 'brand-logo-img-footer' : ''}`}
-      />
-    </span>
-  );
-
-  const heroStyle = {
-    backgroundImage: `url(${process.env.PUBLIC_URL}/i-54.webp)`,
-    backgroundPosition: 'center center',
-    backgroundSize: 'cover',
-    backgroundRepeat: 'no-repeat',
-  };
-
-  const quickActions = [
-    {
-      label: 'Call Now',
-      icon: (
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 9h6v6H9z" opacity="0" />
-          <path d="M9 2h6" />
-          <path d="M3 2h6v6H3z" opacity="0" />
-          <rect x="3.5" y="3.5" width="13" height="13" rx="1.5" />
-          <path d="m7.5 10.2 2.1 2.1 3.9-4.2" />
-        </svg>
-      ),
-      className: 'action-call',
-      href: 'tel:02038393300',
-    },
-    {
-      label: 'Get Quotation',
-      icon: (
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3.5" y="3.5" width="13" height="13" rx="1.5" />
-          <path d="M9.7 6.8h3.6" />
-          <path d="M11.5 6.8v6.4" />
-          <path d="M9.2 9.6h3.8" />
-          <path d="M8.7 12.6h5.7" />
-        </svg>
-      ),
-      className: 'action-quote',
-      href: 'https://booktaxinow.co.uk/',
-      external: true,
-    },
-    {
-      label: 'Book Now',
-      icon: (
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3 12h18" />
-          <path d="M5 12 6.5 7.8A2.5 2.5 0 0 1 8.85 6h6.3a2.5 2.5 0 0 1 2.35 1.8L19 12" />
-          <rect x="4" y="12" width="16" height="6" rx="2" />
-          <circle cx="7.5" cy="15" r="1" />
-          <circle cx="16.5" cy="15" r="1" />
-        </svg>
-      ),
-      className: 'action-book',
-      href: 'https://booktaxinow.co.uk/',
-      external: true,
-    },
-    {
-      label: 'Airport Booking',
-      icon: (
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect x="3.5" y="3.5" width="13" height="13" rx="1.5" />
-          <path d="M12 2.7v3" />
-          <path d="M8 2.7v3" />
-          <path d="M3.5 8.2h13" />
-          <path d="m7.1 11.3 1.7 1.8 3.6-3.7" />
-        </svg>
-      ),
-      className: 'action-airport',
-      href: 'https://www.minicabshub-online.co.uk/consumer/#/booking',
-      external: true,
-    },
+  // Search data from products + blog + sections
+  const SEARCH_DATA = [
+    ...PRODUCTS.map(p => ({ title: p.name, type: p.brand, img: p.img, product: p })),
   ];
 
-  const renderExperienceBand = (keySuffix) => (
-    <section className="experience-band" aria-label="TAXICABS-247 experience highlights" key={keySuffix}>
-      <div className="container">
-        <p className="experience-label">Experience</p>
-        <h2 className="experience-title">We are experienced since</h2>
-        <div className="experience-grid" role="list">
-          {EXPERIENCE_STATS.map((stat, index) => (
-            <article
-              className={`experience-card ${stat.isFeatured ? 'experience-card-featured' : ''}`}
-              key={stat.label}
-              role="listitem"
-            >
-              <p className="experience-number">{experienceValues[index]}</p>
-              <p className="experience-card-label">{stat.label}</p>
-            </article>
+  const searchResults = searchQuery.trim().length > 0
+    ? SEARCH_DATA.filter(item => item.title.toLowerCase().includes(searchQuery.toLowerCase()))
+    : SEARCH_DATA;
+
+  const handleSearchClick = (item) => {
+    closeSearch();
+    if (item.product) {
+      setCurrentPage(null);
+      setTimeout(() => {
+        const el = document.getElementById('products');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => setQuickView(item.product), 400);
+      }, 100);
+    }
+  };
+
+  const openSearch = () => {
+    setSearchOpen(true);
+    setTimeout(() => searchInputRef.current && searchInputRef.current.focus(), 100);
+  };
+
+  const closeSearch = () => { setSearchOpen(false); setSearchQuery(''); };
+
+  const handleFinder = (e) => {
+    e.preventDefault();
+    const sizeKey = `${tireWidth}/${aspectRatio}/${rimSize}`;
+    const matched = PRODUCTS.filter(p => {
+      const name = p.name.toLowerCase();
+      return name.includes(sizeKey.toLowerCase());
+    });
+    setFinderResults({ size: `${tireWidth}/${aspectRatio} R${rimSize}`, items: matched });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const PAGE_CONTENT = {
+    'svc-protection': {
+      title: 'Wheels & Tire Protection',
+      icon: 'fas fa-shield-alt',
+      hero: 'Protect Your Investment',
+      desc: 'At Imperial Tyres #1, we offer comprehensive wheel and tire protection packages that keep your tires in top condition and extend their lifespan significantly.',
+      items: [
+        { icon:'fas fa-shield-alt',   title:'Tire Road Hazard Protection', text:'Coverage against punctures, blowouts, and damage from road hazards including nails, glass, potholes and debris.' },
+        { icon:'fas fa-sync-alt',     title:'Free Tire Rotation',          text:'Regular tire rotation every 5,000–8,000 km ensures even wear across all four tires and maximizes tire life.' },
+        { icon:'fas fa-wrench',       title:'Tire Repair Service',         text:'Professional plug and patch repairs for punctured tires using industry-standard techniques and materials.' },
+        { icon:'fas fa-star',         title:'Rim Protection',              text:'Guard your alloy and steel rims against kerb damage, corrosion and road impact with our rim protection service.' },
+        { icon:'fas fa-check-circle', title:'Nitrogen Inflation',          text:'Nitrogen-filled tires maintain pressure longer, improve fuel efficiency and reduce heat build-up at high speeds.' },
+        { icon:'fas fa-car',          title:'Full Wheel Balancing',        text:'Eliminate vibrations and uneven wear with precision computerized wheel balancing on all tire sizes.' },
+      ]
+    },
+    'svc-rotation': {
+      title: 'Tire Rotation Services',
+      icon: 'fas fa-sync-alt',
+      hero: 'Maximize Tire Life',
+      desc: 'Tire rotation is one of the most important maintenance services you can do for your tires. Our expert technicians at Imperial Tyres #1 rotate all tire sizes quickly and professionally.',
+      items: [
+        { icon:'fas fa-sync-alt',        title:'Front-to-Back Rotation',        text:'The most common rotation pattern — moves front tires straight back and rear tires straight to the front.' },
+        { icon:'fas fa-exchange-alt',    title:'Cross Rotation',                text:'Diagonal cross pattern used for directional tires to ensure maximum even wear across all four corners.' },
+        { icon:'fas fa-tachometer-alt',  title:'Wear Inspection',               text:'Every rotation includes a free visual inspection of tire tread depth, sidewall condition and air pressure check.' },
+        { icon:'fas fa-calendar-check',  title:'Recommended Every 8,000 km',    text:'We recommend rotation every 8,000 km or at every oil change service interval for best results.' },
+        { icon:'fas fa-coins',           title:'Affordable Pricing',             text:'Competitive pricing on all tire rotation services. Call us for current rates and package deals.' },
+        { icon:'fas fa-clock',           title:'Quick Turnaround',              text:'Tire rotation typically completed in 30–45 minutes. Walk-in customers welcome at our Saddar shop.' },
+      ]
+    },
+    'svc-alignment': {
+      title: 'Tire Alignment Services',
+      icon: 'fas fa-arrows-alt-h',
+      hero: 'Drive Straight, Drive Safe',
+      desc: 'Proper wheel alignment is critical for tire longevity, fuel efficiency and vehicle safety. Imperial Tyres #1 provides precision computerized alignment for all vehicle types.',
+      items: [
+        { icon:'fas fa-arrows-alt-h',        title:'4-Wheel Alignment',             text:'Full four-wheel computerized alignment checks and corrects camber, caster and toe angles on all wheels.' },
+        { icon:'fas fa-car',                 title:'Front-End Alignment',           text:'Two-wheel front alignment service ideal for vehicles with solid rear axles and older suspension designs.' },
+        { icon:'fas fa-exclamation-triangle',title:'Signs You Need Alignment',      text:'Pulling to one side, uneven tire wear, steering wheel vibration or car drifting after hitting a pothole.' },
+        { icon:'fas fa-gas-pump',            title:'Improved Fuel Economy',         text:'Correctly aligned wheels reduce rolling resistance, which directly improves your vehicle fuel efficiency.' },
+        { icon:'fas fa-tools',               title:'Suspension Check',              text:'Every alignment includes a complimentary inspection of suspension components, tie rods and steering linkage.' },
+        { icon:'fas fa-check',               title:'Manufacturer Specifications',   text:"All alignments are set to your vehicle manufacturer's exact specifications for optimal performance." },
+      ]
+    },
+    'svc-roadside': {
+      title: 'Roadside Assistance',
+      icon: 'fas fa-truck',
+      hero: 'We Come to You',
+      desc: "Stranded on the road with a flat tire? Imperial Tyres #1 offers fast roadside tire assistance across Rawalpindi. Just call us and we'll be there.",
+      items: [
+        { icon:'fas fa-phone',           title:'24/7 Emergency Line',     text:'Call 0300-3456447 any time for emergency roadside tire assistance in Rawalpindi and surrounding areas.' },
+        { icon:'fas fa-truck',           title:'Mobile Tire Fitting',     text:'Our mobile unit carries a range of common tire sizes and can fit a replacement tire at your location.' },
+        { icon:'fas fa-wrench',          title:'On-Site Puncture Repair', text:'Minor punctures can often be repaired on the spot, getting you back on the road quickly and safely.' },
+        { icon:'fas fa-map-marker-alt',  title:'Coverage Area',           text:'We cover Rawalpindi city, Saddar, Murree Road, GT Road and surrounding areas within 15 km radius.' },
+        { icon:'fas fa-clock',           title:'Fast Response',           text:'We aim to reach you within 30–60 minutes depending on location and traffic conditions.' },
+        { icon:'fab fa-whatsapp',        title:'WhatsApp Us',             text:'Send your location on WhatsApp to 0300-3456447 and our team will be dispatched immediately.' },
+      ]
+    },
+    'svc-coupons': {
+      title: 'Tire & Wheel Service Coupons',
+      icon: 'fas fa-tag',
+      hero: 'Current Deals & Offers',
+      desc: 'Save on your next tire and wheel service at Imperial Tyres #1. Visit our shop at Kashmir Road Shop 128-B, Saddar Rawalpindi or call for the latest offers.',
+      items: [
+        { icon:'fas fa-tag',           title:'Buy 3 Get 1 Free',          text:'Purchase any 3 tires of the same brand and size and get the 4th tire absolutely free. Limited time offer.' },
+        { icon:'fas fa-sync-alt',      title:'Free Rotation With Purchase',text:'Get a free tire rotation service with every set of 4 new tires purchased from our shop.' },
+        { icon:'fas fa-balance-scale', title:'Free Balancing',            text:'All 4 wheels balanced free of charge when you purchase a full set of tires from Imperial Tyres #1.' },
+        { icon:'fas fa-percent',       title:'10% Off Bridgestone Range', text:'Special discount on the full Bridgestone Techno range this season. Ask in-store for qualifying sizes.' },
+        { icon:'fas fa-star',          title:'Dunlop Seasonal Deal',      text:'Dunlop R1 tires at special pricing for 185/65/15 and 205/65/15 sizes. While stocks last.' },
+        { icon:'fas fa-phone',         title:'Call for Latest Offers',    text:'Offers change regularly. Call 0300-3456447 or WhatsApp to ask about current promotions and bulk pricing.' },
+      ]
+    },
+    'page-about': {
+      title: 'About Imperial Tyres #1',
+      icon: 'fas fa-store',
+      hero: 'Your Trusted Tire Shop in Rawalpindi',
+      desc: "Imperial Tyres #1 has been serving Rawalpindi's drivers from our shop on Kashmir Road, Saddar. We stock a wide range of top tire brands at competitive prices.",
+      items: [
+        { icon:'fas fa-map-marker-alt', title:'Our Location',    text:'Kashmir Road Shop 128-B, Saddar Rawalpindi — conveniently located in the heart of the city.' },
+        { icon:'fas fa-phone',          title:'Contact Number',  text:"Call or WhatsApp us at 0300-3456447. We're happy to advise on the right tire for your vehicle." },
+        { icon:'fas fa-envelope',       title:'Email Us',        text:'Send your enquiries to Imperialtyres4@gmail.com and we will respond as soon as possible.' },
+        { icon:'fas fa-award',          title:'Top Brands',      text:'We stock Dunlop, Yokohama, Bridgestone, Continental and China brand tires across all popular sizes.' },
+        { icon:'fas fa-users',          title:'Expert Team',     text:'Our experienced tire technicians help you choose the right tire based on your vehicle, budget and driving style.' },
+        { icon:'fas fa-star',           title:'Customer Trust',  text:'Hundreds of satisfied customers across Rawalpindi trust Imperial Tyres #1 for quality tires and honest service.' },
+      ]
+    },
+    'page-team': {
+      title: 'Our Team',
+      icon: 'fas fa-users',
+      hero: 'The People Behind Imperial Tyres #1',
+      desc: 'Our professional team at Imperial Tyres #1 is dedicated to giving you the best tire advice, fitting service and after-sales support in Rawalpindi.',
+      items: [
+        { icon:'fas fa-user-tie',  title:'Owner & Tire Expert',      text:'With over 15 years of experience in the tire industry, our owner personally ensures every customer gets the right tire.' },
+        { icon:'fas fa-wrench',    title:'Senior Tire Technician',   text:'Our lead technician specializes in fitting, balancing and alignment for all vehicle types from hatchbacks to SUVs.' },
+        { icon:'fas fa-headset',   title:'Sales & Customer Service', text:'Our friendly sales staff are knowledgeable about all the brands we stock and are happy to help you decide.' },
+        { icon:'fas fa-truck',     title:'Mobile Service Team',      text:'Our mobile roadside team is trained to handle emergency tire replacements quickly and safely on the road.' },
+        { icon:'fas fa-tools',     title:'Workshop Staff',           text:'Our workshop team handles wheel balancing, rotation and alignment to manufacturer specifications.' },
+        { icon:'fas fa-phone',     title:'Get in Touch',             text:'Contact us at 0300-3456447 or visit Kashmir Road Shop 128-B, Saddar Rawalpindi.' },
+      ]
+    },
+    'page-faq': {
+      title: 'Frequently Asked Questions',
+      icon: 'fas fa-question-circle',
+      hero: 'Got Questions? We Have Answers',
+      desc: 'Find answers to the most common questions about tires, services and our shop at Imperial Tyres #1, Kashmir Road, Saddar Rawalpindi.',
+      items: [
+        { icon:'fas fa-question-circle', title:'How do I know which tire size I need?',  text:"Your tire size is printed on the sidewall of your current tire (e.g. 185/65 R15). You can also check your vehicle's door sticker or owner manual." },
+        { icon:'fas fa-question-circle', title:'How long does tire fitting take?',        text:'A standard 4-tire fitting with balancing typically takes 45–60 minutes at our shop. Walk-in customers are welcome.' },
+        { icon:'fas fa-question-circle', title:'Do you offer mobile tire fitting?',       text:'Yes — call 0300-3456447 for roadside or on-location tire fitting in the Rawalpindi area.' },
+        { icon:'fas fa-question-circle', title:'Which brand is best for Pakistan roads?', text:'Dunlop, Yokohama and Bridgestone offer excellent performance. Tracmax China brand is great value for budget-conscious drivers.' },
+        { icon:'fas fa-question-circle', title:'How often should I rotate my tires?',     text:'We recommend rotation every 8,000 km or at every oil change. Regular rotation significantly extends tire life.' },
+        { icon:'fas fa-question-circle', title:'Do you repair punctures?',                text:'Yes — we repair punctures using professional plug-and-patch methods. Call ahead or walk in to our Saddar shop.' },
+      ]
+    },
+    'page-testimonials': {
+      title: 'Customer Testimonials',
+      icon: 'fas fa-star',
+      hero: 'What Our Customers Say',
+      desc: "Don't just take our word for it. Here's what real customers from Rawalpindi say about Imperial Tyres #1.",
+      items: [
+        { icon:'fas fa-quote-left', title:'Ahmed R. — Rawalpindi',  text:'"Excellent service! Got 4 Bridgestone tires fitted in under an hour. Very professional and honest pricing. Highly recommended."' },
+        { icon:'fas fa-quote-left', title:'Usman K. — Saddar',      text:"\"I've been going to Imperial Tyres for 3 years. They always have the right size in stock and the team is very knowledgeable.\"" },
+        { icon:'fas fa-quote-left', title:'Bilal M. — Murree Road', text:'"Had a roadside flat late at night. Called 0300-3456447 and they came within 40 minutes. Great service."' },
+        { icon:'fas fa-quote-left', title:'Faisal A. — Chaklala',   text:'"Bought Yokohama ES32 tires. Very smooth ride. The staff helped me choose the right size for my Corolla."' },
+        { icon:'fas fa-quote-left', title:'Tariq H. — Bahria Town', text:'"Best tire shop in Rawalpindi. Competitive prices, genuine brands and quick fitting. Will definitely come back."' },
+        { icon:'fas fa-quote-left', title:'Imran S. — Peshawar Rd', text:'"Got alignment and balancing done. The difference was immediately noticeable. Very reasonable charges."' },
+      ]
+    },
+  };
+
+  const renderPage = () => {
+    const pg = PAGE_CONTENT[currentPage];
+    if (!pg) return null;
+    return (
+      <div className="tw-inner-page">
+        <div className="tw-page-hero">
+          <div className="tw-page-hero-overlay"></div>
+          <div className="tw-page-hero-content">
+            <span className="tw-section-sub"><i className={pg.icon}></i>&nbsp; Imperial Tyres #1</span>
+            <h1>{pg.title}</h1>
+            <div className="tw-page-breadcrumb">
+              <span onClick={() => { setCurrentPage(null); window.scrollTo({top:0,behavior:'smooth'}); }} style={{cursor:'pointer'}}>Home</span>
+              <i className="fas fa-chevron-right"></i>
+              <span>{pg.title}</span>
+            </div>
+          </div>
+        </div>
+        <div className="tw-page-body">
+          <div className="tw-container">
+            <div className="tw-page-intro">
+              <h2>{pg.hero}</h2>
+              <p>{pg.desc}</p>
+            </div>
+            <div className="tw-page-grid">
+              {pg.items.map((item, i) => (
+                <div className="tw-page-card" key={i}>
+                  <div className="tw-page-card-icon"><i className={item.icon}></i></div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              ))}
+            </div>
+            <div className="tw-page-cta">
+              <h3>Ready to get started?</h3>
+              <p>Visit us at Kashmir Road Shop 128-B, Saddar Rawalpindi or contact us today.</p>
+              <div className="tw-page-cta-btns">
+                <a href="tel:03003456447" className="tw-hero-btn"><i className="fas fa-phone"></i> Call Us Now</a>
+                <a href="https://wa.me/923003456447" target="_blank" rel="noopener noreferrer" className="tw-hero-btn-outline"><i className="fab fa-whatsapp"></i> WhatsApp</a>
+                <button className="tw-hero-btn-outline" onClick={() => { setCurrentPage(null); window.scrollTo({top:0,behavior:'smooth'}); }}><i className="fas fa-home"></i> Back to Home</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="tw-dark">
+      {/* ====== SEARCH OVERLAY ====== */}
+      {searchOpen && (
+        <div className="tw-search-overlay" onClick={closeSearch}>
+          <div className="tw-search-modal" onClick={e => e.stopPropagation()}>
+            <div className="tw-search-input-wrap">
+              <i className="fas fa-search"></i>
+              <input
+                ref={searchInputRef}
+                type="text"
+                placeholder="Search tires by brand or size..."
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+              />
+              <button className="tw-search-close" onClick={closeSearch} title="Close">
+                <i className="fas fa-times"></i>
+              </button>
+            </div>
+            <div className="tw-search-results">
+              <div className="tw-search-results-label">
+                {searchQuery.trim()
+                  ? `${searchResults.length} result${searchResults.length !== 1 ? 's' : ''} for "${searchQuery}"`
+                  : `All Products — tires in stock`
+                }
+              </div>
+              {searchResults.length > 0 ? (
+                <div className="tw-search-grid">
+                  {searchResults.map((r, i) => (
+                    <div key={i} className="tw-search-product-card" onClick={() => handleSearchClick(r)}>
+                      <div className="tw-search-product-img">
+                        <img src={r.img} alt={r.title} />
+                      </div>
+                      <div className="tw-search-product-info">
+                        <span className="tw-search-product-brand">{r.type}</span>
+                        <div className="tw-sr-title">{r.title}</div>
+                        <span className="tw-search-product-cta">View Details <i className="fas fa-arrow-right"></i></span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="tw-search-no-result">No tires found for "<strong>{searchQuery}</strong>"</div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+      {/* ====== HERO SLIDER (full viewport — topbar & navbar float over video) ====== */}
+      {currentPage ? (<>
+        {/* Topbar & Navbar for inner pages */}
+        <header className="tw-topbar">
+          <div className="tw-topbar-inner">
+            <div className="tw-logo">
+              <a href="#"><img src={LOGO} alt="Tires & Wheels" /></a>
+            </div>
+            <div className="tw-contact-info">
+              <a href="tel:03003456447" className="tw-info-item tw-info-link">
+                <i className="fas fa-phone"></i>
+                <div><strong>Call us Now</strong><span>0300-3456447</span></div>
+              </a>
+              <div className="tw-info-item">
+                <i className="fas fa-map-marker-alt"></i>
+                <div><strong>Kashmir Road, Shop 128-B</strong><span>Saddar, Rawalpindi</span></div>
+              </div>
+              <div className="tw-info-item">
+                <i className="far fa-clock"></i>
+                <div><strong>Opening Times</strong><span>9 AM - 9 PM</span></div>
+              </div>
+            </div>
+          </div>
+        </header>
+        <nav className="tw-navbar tw-navbar-static">
+          <div className="tw-nav-inner">
+            <ul className="tw-nav-links">
+              {NAV_ITEMS.map(item => (
+                <li key={item.label}>
+                  <a href={item.href} className={item.label === 'HOME' ? 'active' : ''}
+                    onClick={e => { if(item.label === 'HOME'){ e.preventDefault(); setCurrentPage(null); window.scrollTo({top:0,behavior:'smooth'}); } }}>
+                    {item.label}{item.drop && <i className="fas fa-chevron-down"></i>}
+                  </a>
+                  {item.drop && (
+                    <ul className="tw-dropdown">
+                      {item.drop.map(d => (
+                        <li key={d.page}>
+                          <a href="#" onClick={e => { e.preventDefault(); setCurrentPage(d.page); window.scrollTo({top:0,behavior:'smooth'}); }}>
+                            {d.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <div className="tw-nav-icons">
+              <button className="tw-icon-btn" onClick={openSearch} title="Search"><i className="fas fa-search"></i></button>
+            </div>
+            <button className="tw-mobile-btn" onClick={() => setMobileOpen(o => !o)}>
+              <i className={mobileOpen ? 'fas fa-times' : 'fas fa-bars'}></i>
+            </button>
+          </div>
+          <div className={`tw-mobile-nav${mobileOpen ? ' open' : ''}`}>
+            <ul>
+              {NAV_ITEMS.map(item => (
+                <li key={item.label}>
+                  <a href={item.href} onClick={e => {
+                    if (item.drop) { e.preventDefault(); setMobileDropOpen(o => ({...o, [item.label]: !o[item.label]})); }
+                    else if (item.label === 'HOME') { e.preventDefault(); setCurrentPage(null); setMobileOpen(false); window.scrollTo({top:0,behavior:'smooth'}); }
+                    else setMobileOpen(false);
+                  }}>
+                    {item.label}
+                    {item.drop && <i className={`fas fa-chevron-${mobileDropOpen[item.label] ? 'up' : 'down'}`} style={{marginLeft:8,fontSize:10,transition:'transform .2s'}}></i>}
+                  </a>
+                  {item.drop && mobileDropOpen[item.label] && (
+                    <ul className="tw-mobile-submenu">
+                      {item.drop.map(d => (
+                        <li key={d.page}>
+                          <a href="#" onClick={e => { e.preventDefault(); setCurrentPage(d.page); setMobileOpen(false); setMobileDropOpen({}); window.scrollTo({top:0,behavior:'smooth'}); }}>
+                            <i className="fas fa-chevron-right" style={{marginRight:6,fontSize:9,color:'#c9a84c'}}></i>{d.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+        {renderPage()}
+      </>) : (<>
+      <section className="tw-hero" id="home">
+        {/* Background Video — fills 100vh */}
+        <video
+          className="tw-hero-video"
+          src="/Demo/Car_tire3.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+        />
+        <div className="tw-slide-overlay" />
+
+        {/* Topbar floating over video */}
+        <header className="tw-topbar">
+          <div className="tw-topbar-inner">
+            <div className="tw-logo">
+              <a href="#"><img src={LOGO} alt="Tires & Wheels" /></a>
+            </div>
+            <div className="tw-contact-info">
+              <a href="tel:03003456447" className="tw-info-item tw-info-link">
+                <i className="fas fa-phone"></i>
+                <div><strong>Call us Now</strong><span>0300-3456447</span></div>
+              </a>
+              <div className="tw-info-item">
+                <i className="fas fa-map-marker-alt"></i>
+                <div><strong>Kashmir Road, Shop 128-B</strong><span>Saddar, Rawalpindi</span></div>
+              </div>
+              <div className="tw-info-item">
+                <i className="far fa-clock"></i>
+                <div><strong>Opening Times</strong><span>9 AM - 9 PM</span></div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        {/* Navbar floating over video */}
+        <nav className="tw-navbar">
+          <div className="tw-nav-inner">
+            <ul className="tw-nav-links">
+              {NAV_ITEMS.map(item => (
+                <li key={item.label}>
+                  <a href={item.href} className={item.label === 'HOME' ? 'active' : ''}
+                    onClick={e => { if(item.label === 'HOME'){ e.preventDefault(); setCurrentPage(null); window.scrollTo({top:0,behavior:'smooth'}); } }}>
+                    {item.label}{item.drop && <i className="fas fa-chevron-down"></i>}
+                  </a>
+                  {item.drop && (
+                    <ul className="tw-dropdown">
+                      {item.drop.map(d => (
+                        <li key={d.page}>
+                          <a href="#" onClick={e => { e.preventDefault(); setCurrentPage(d.page); window.scrollTo({top:0,behavior:'smooth'}); }}>
+                            {d.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <div className="tw-nav-icons">
+              <button className="tw-icon-btn" onClick={openSearch} title="Search"><i className="fas fa-search"></i></button>
+            </div>
+            <button className="tw-mobile-btn" onClick={() => setMobileOpen(o => !o)}>
+              <i className={mobileOpen ? 'fas fa-times' : 'fas fa-bars'}></i>
+            </button>
+          </div>
+          <div className={`tw-mobile-nav${mobileOpen ? ' open' : ''}`}>
+            <ul>
+              {NAV_ITEMS.map(item => (
+                <li key={item.label}>
+                  <a href={item.href} onClick={e => {
+                    if (item.drop) { e.preventDefault(); setMobileDropOpen(o => ({...o, [item.label]: !o[item.label]})); }
+                    else if (item.label === 'HOME') { e.preventDefault(); setCurrentPage(null); setMobileOpen(false); window.scrollTo({top:0,behavior:'smooth'}); }
+                    else setMobileOpen(false);
+                  }}>
+                    {item.label}
+                    {item.drop && <i className={`fas fa-chevron-${mobileDropOpen[item.label] ? 'up' : 'down'}`} style={{marginLeft:8,fontSize:10}}></i>}
+                  </a>
+                  {item.drop && mobileDropOpen[item.label] && (
+                    <ul className="tw-mobile-submenu">
+                      {item.drop.map(d => (
+                        <li key={d.page}>
+                          <a href="#" onClick={e => { e.preventDefault(); setCurrentPage(d.page); setMobileOpen(false); setMobileDropOpen({}); window.scrollTo({top:0,behavior:'smooth'}); }}>
+                            <i className="fas fa-chevron-right" style={{marginRight:6,fontSize:9,color:'#c9a84c'}}></i>{d.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </nav>
+
+        <div className="tw-hero-content">
+          <div className="tw-hero-cta">
+            <p className="tw-hero-tagline">PREMIUM TIRES & WHEELS</p>
+            <h1 className="tw-hero-heading">Imperial Tyres <span>#1</span></h1>
+            <p className="tw-hero-sub">Rawalpindi's Most Trusted Tire & Wheel Specialists</p>
+            <div className="tw-hero-btns">
+              <a href="#products" className="tw-btn-hero-primary">
+                <i className="fas fa-shopping-bag"></i> Shop Now
+              </a>
+              <a href="https://share.google/wxQBLBfxg5SEk1Ykm" target="_blank" rel="noopener noreferrer" className="tw-btn-hero-outline">
+                <i className="fas fa-map-marker-alt"></i> Visit Our Shop
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====== TIRE FINDER ====== */}
+      <div className="tw-finder-bar">
+        <div className="tw-container">
+          <div className="tw-finder-inner">
+            <img src={TIRE_DIAGRAM} alt="Tire Size" className="tw-tire-diagram-img" />
+            <form className="tw-finder-row" onSubmit={handleFinder}>
+              <div className="tw-finder-group">
+                <label>Tire Width</label>
+                <div className="tw-custom-select" onClick={() => setFinderDrop(d => d==='width' ? null : 'width')}>
+                  <span>{tireWidth}</span><i className={`fas fa-chevron-${finderDrop==='width'?'up':'down'}`}></i>
+                  {finderDrop==='width' && (
+                    <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
+                      {TIRE_WIDTHS.map(w => <li key={w} className={tireWidth==w?'active':''} onClick={() => { setTireWidth(String(w)); setFinderDrop(null); }}>{w}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <div className="tw-finder-group">
+                <label>Aspect Ratio</label>
+                <div className="tw-custom-select" onClick={() => setFinderDrop(d => d==='ratio' ? null : 'ratio')}>
+                  <span>{aspectRatio}</span><i className={`fas fa-chevron-${finderDrop==='ratio'?'up':'down'}`}></i>
+                  {finderDrop==='ratio' && (
+                    <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
+                      {ASPECT_RATIOS.map(r => <li key={r} className={aspectRatio==r?'active':''} onClick={() => { setAspectRatio(String(r)); setFinderDrop(null); }}>{r}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <div className="tw-finder-group">
+                <label>Rim Diameter</label>
+                <div className="tw-custom-select" onClick={() => setFinderDrop(d => d==='rim' ? null : 'rim')}>
+                  <span>{rimSize}</span><i className={`fas fa-chevron-${finderDrop==='rim'?'up':'down'}`}></i>
+                  {finderDrop==='rim' && (
+                    <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
+                      {RIM_SIZES.map(r => <li key={r} className={rimSize==r?'active':''} onClick={() => { setRimSize(String(r)); setFinderDrop(null); }}>{r}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <button type="submit" className="tw-btn-submit" onClick={() => setFinderDrop(null)}>Find Tires</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      {/* ====== TIRE CATEGORIES ====== */}
+      <section className="tw-categories">
+        <div className="tw-section-header">
+          <span className="tw-section-sub">Our Brands</span>
+          <h2 className="tw-section-title">TIRE BRANDS WE CARRY</h2>
+        </div>
+        <div className="tw-cat-grid">
+          {BRAND_CATS.map(cat => (
+            <div key={cat.name} className="tw-cat-card" style={{backgroundImage:`url('${cat.img}')`}}>
+              <div className="tw-cat-info">
+                <h3>{cat.name}</h3>
+                <p>{cat.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ====== ABOUT ====== */}
+      <section className="tw-about" id="about">
+        <div className="tw-container">
+          <div className="tw-about-inner">
+            <div className="tw-about-img">
+              <img src={ABOUT_IMG} alt="Tires" />
+            </div>
+            <div className="tw-about-text">
+              <span className="tw-about-sub">We provide a</span>
+              <h2>OVER 500 TIRE TESTS TO ENSURE YOU GET THE PERFECT TIRE FOR YOUR VEHICLE.</h2>
+              <p>
+                Introducing Tires &amp; Wheels online store Real-world, independent tire tests in snow, ice,
+                wet and dry conditions so you'll know exactly how they'll perform on the road. Whatever
+                your budget and whatever the size of car you are looking for, we are sure we can help
+                you find what's right for you.
+              </p>
+              <a href="#" className="tw-btn-gold">READ MORE</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ====== PRODUCTS ====== */}
+      <section className="tw-products" id="products">
+        <div className="tw-container">
+          <div className="tw-section-header">
+            <span className="tw-section-sub">IMPERIAL TYRES #1 — SADDAR RAWALPINDI</span>
+            <h2 className="tw-section-title">OUR TIRE STOCK</h2>
+          </div>
+          <div className="tw-products-grid">
+            {PRODUCTS.map(p => (
+              <div className="tw-product-card" key={p.id}>
+                <div className="tw-product-img-wrap">
+                  <span className="tw-brand-badge">{p.brand}</span>
+                  <img src={p.img} alt={p.name} />
+                  <div className="tw-product-hover">
+                    <button onClick={() => setQuickView(p)}><i className="fas fa-eye"></i> Quick View</button>
+                  </div>
+                </div>
+                <div className="tw-product-info">
+                  <div className="tw-product-name">{p.name}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ====== WHY US ====== */}
+      <section className="tw-why" id="services">
+        <div className="tw-why-left">
+          <div className="tw-section-header" style={{textAlign:'left', marginBottom:'44px'}}>
+            <span className="tw-section-sub">THE EXPERTS</span>
+            <h2 className="tw-section-title" style={{textAlign:'left'}}>
+              OVER 500 TIRE TESTS FOR YOUR VEHICLE
+            </h2>
+            <p style={{color:'#999', fontSize:'14px', lineHeight:'1.7'}}>
+              Introducing Tires &amp; Wheels online store Real-world, independent tire tests in snow,
+              ice, wet and dry conditions so you'll know exactly how they'll perform on the road.
+            </p>
+          </div>
+          <div className="tw-why-features">
+            {WHY_FEATURES.map(f => (
+              <div className="tw-why-item" key={f.title}>
+                <div className="tw-why-icon">
+                  <img src={f.icon} alt={f.title} />
+                </div>
+                <div className="tw-why-content">
+                  <h3>{f.title}</h3>
+                  <p>{f.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="tw-why-right">
+          <img
+            src="https://themes.webdevia.com/tires-wheels/wp-content/uploads/revslider/dark_home/slide-1.jpg"
+            alt="Tire Expert"
+          />
+        </div>
+      </section>
+
+      {/* ====== STATS BAR ====== */}
+      <div ref={statsRef} style={{background:'#c9a84c', padding:'50px 0'}}>
+        <div style={{maxWidth:'1200px', margin:'0 auto', padding:'0 20px', display:'grid', gridTemplateColumns:'repeat(4,1fr)', textAlign:'center'}}>
+          {[{n:c1,l:'Happy Clients'},{n:c2,l:'Tire Tests'},{n:c3,l:'Years Experience'},{n:c4,l:'Expert Mechanics'}].map(s => (
+            <div key={s.l} style={{borderRight:'1px solid rgba(0,0,0,.15)', padding:'10px 20px', lastChild:{borderRight:'none'}}}>
+              <div style={{fontFamily:'Oswald,sans-serif', fontSize:'54px', fontWeight:'700', color:'#111', lineHeight:'1'}}>
+                {s.n.toLocaleString()}<span style={{fontSize:'32px'}}>+</span>
+              </div>
+              <p style={{color:'#333', fontFamily:'Oswald,sans-serif', fontSize:'13px', fontWeight:'600', marginTop:'8px', letterSpacing:'2px', textTransform:'uppercase'}}>{s.l}</p>
+            </div>
           ))}
         </div>
       </div>
-    </section>
-  );
 
-  const renderMobileCallStrip = () => (
-    <a className="mobile-call-strip" href="tel:02038393300" aria-label="Call 02038393300">
-      <span className="mobile-call-strip-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24">
-          <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" />
-        </svg>
-      </span>
-      <span>Call Now 02038393300</span>
-    </a>
-  );
-
-  if (isServiceDetailsPage) {
-    return (
-      <div className="site-shell airport-details-page">
-        <header className="site-header">
-          <div className="container header-content">
-            <a className="brand" href="#home" aria-label="TAXICABS-247 home">
-              {renderBrandLogo()}
-            </a>
-            <button
-              className="menu-toggle"
-              type="button"
-              onClick={() => setIsMenuOpen((prev) => !prev)}
-              aria-expanded={isMenuOpen}
-              aria-label="Toggle menu"
-            >
-              ☰
-            </button>
-            <nav className={`main-nav ${isMenuOpen ? 'open' : ''}`} aria-label="Main navigation">
-              <a href="#home" onClick={() => setIsMenuOpen(false)}>Home</a>
-              <a href="#about" onClick={() => setIsMenuOpen(false)}>About Us</a>
-              <a href="#services" onClick={() => setIsMenuOpen(false)}>Our Services</a>
-              <a href="#airport" onClick={() => setIsMenuOpen(false)}>Airport Transfers</a>
-              <a href="#contact" onClick={() => setIsMenuOpen(false)}>Contact Us</a>
-            </nav>
-            <a className="header-contact-link" href="#contact">Contact Us</a>
+      {/* ====== VIDEO ====== */}
+      <section className="tw-video-section">
+        <div className="tw-video-inner">
+          <div className="tw-section-header">
+            <span className="tw-section-sub">THE EXPERTS</span>
+            <h2 className="tw-section-title">VIDEO DEMO</h2>
           </div>
-        </header>
-
-        <main className="airport-details-main">
-          <section className="hero airport-details-home-hero" style={heroStyle}>
-            <div className="hero-overlay" />
-            <div className="container hero-content">
-              <div className="hero-intro">
-                <p className="hero-kicker">Trusted 24/7 Transport Service</p>
-                <h1 className="hero-title">
-                  {selectedService ? selectedService.title : 'Our Services'}
-                </h1>
-                <p className="hero-subtitle">With TAXICABS-247, available 24/7.</p>
-              </div>
-              <div className="quick-actions" role="list">
-                {quickActions.map((action) => (
-                  <a
-                    className={`action-card ${action.className}`}
-                    href={action.href}
-                    key={action.label}
-                    role="listitem"
-                    target={action.external ? '_blank' : undefined}
-                    rel={action.external ? 'noopener noreferrer' : undefined}
-                  >
-                    <span className="action-icon">{action.icon}</span>
-                    <span className="action-text">{action.label}</span>
-                  </a>
+          <div className="tw-video-player-wrap">
+            <button className="tw-vid-arrow tw-vid-prev" onClick={() => { setVidIdx(i => (i - 1 + 3) % 3); setVidPlaying(false); }}>
+              <i className="fas fa-chevron-left"></i>
+            </button>
+            <div className="tw-video-main">
+              <video
+                key={vidIdx}
+                className="tw-video-el"
+                ref={videoRef}
+                src={`/Demo/Car_tire${vidIdx === 0 ? '' : vidIdx}.mp4`}
+                onClick={() => {
+                  if (vidPlaying) { videoRef.current.pause(); setVidPlaying(false); }
+                  else { videoRef.current.play(); setVidPlaying(true); }
+                }}
+              >
+                Your browser does not support video.
+              </video>
+              {!vidPlaying && (
+                <div className="tw-vid-play-overlay" onClick={() => { videoRef.current.play(); setVidPlaying(true); }}>
+                  <div className="tw-vid-play-btn">
+                    <i className="fas fa-play"></i>
+                  </div>
+                  <p className="tw-vid-overlay-label">Car Tire Demo {vidIdx + 1}</p>
+                </div>
+              )}
+              <div className="tw-vid-dots">
+                {[0,1,2].map(i => (
+                  <button key={i} className={`tw-vid-dot${vidIdx === i ? ' active' : ''}`} onClick={() => { setVidIdx(i); setVidPlaying(false); }}></button>
                 ))}
               </div>
             </div>
-          </section>
-
-          <section className="content-section">
-            <div className="container">
-              <p className="section-tag">Our Services</p>
-              <h1 className="airport-details-title">
-                {selectedService ? selectedService.title : 'Service Not Found'}
-              </h1>
-              <a className="airport-back-btn" href="#services">Back To Services</a>
-              <div className="svc-details-layout">
-                {selectedService ? (
-                  <>
-                    <div className="svc-details-img-wrap">
-                      <img
-                        src={`${process.env.PUBLIC_URL}/images/${encodeURIComponent(selectedService.img)}`}
-                        alt={selectedService.title}
-                        className="svc-details-img"
-                      />
-                    </div>
-                    <div className="svc-details-body">
-                      <p>{selectedService.desc}</p>
-                    </div>
-                  </>
-                ) : (
-                  <p>The selected service could not be found. Please return to Our Services and choose again.</p>
-                )}
-              </div>
-            </div>
-          </section>
-
-          <section className="content-section contact" id="contact">
-            <div className="container">
-              <p className="section-tag">Contact Us</p>
-              <h2>Need help booking this service?</h2>
-              <div className="contact-panel">
-                <div className="contact-primary">
-                  <div className="contact-call-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" />
-                    </svg>
-                  </div>
-                  <div className="contact-main-copy">
-                    <p className="contact-support-line">We are open 24 hours throughout the year.</p>
-                    <a className="contact-phone-link" href="tel:02038393300">Call us anytime at 02038393300</a>
-                    <p className="contact-note">Fast support for instant booking and custom quotes.</p>
-                  </div>
-                </div>
-                <div className="contact-methods">
-                  <article className="contact-method-card">
-                    <span className="contact-method-label">Call</span>
-                    <a href="tel:02038393300">02038393300</a>
-                  </article>
-                  <article className="contact-method-card">
-                    <span className="contact-method-label">Email</span>
-                    <a href="mailto:info@taxicabs-247.co.uk">info@taxicabs-247.co.uk</a>
-                  </article>
-                  <article className="contact-method-card">
-                    <span className="contact-method-label">WhatsApp</span>
-                    <a href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer">07365874733</a>
-                  </article>
-                  <article className="contact-method-card">
-                    <span className="contact-method-label">Address</span>
-                    <p>UK</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        {renderMobileCallStrip()}
-
-        <div className="floating-contact" aria-label="Quick contact actions">
-          <a className="floating-btn floating-whatsapp" href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Zm0 17.63c-1.5 0-2.98-.4-4.26-1.17l-.3-.18-3.13 1.03 1.03-3.03-.2-.31a7.53 7.53 0 0 1-1.2-4.05c0-4.17 3.47-7.57 7.75-7.57 4.27 0 7.75 3.4 7.75 7.57 0 4.18-3.47 7.57-7.74 7.57Zm4.14-5.66c-.22-.1-1.31-.64-1.52-.71-.2-.08-.35-.1-.5.1-.15.22-.58.7-.7.84-.13.16-.26.18-.48.06-.22-.1-.94-.34-1.78-1.08-.66-.58-1.1-1.3-1.23-1.52-.13-.22-.01-.33.1-.44.1-.1.22-.26.33-.39.11-.12.15-.22.23-.36.08-.16.03-.28-.02-.4-.05-.1-.5-1.2-.68-1.65-.18-.42-.36-.36-.5-.37h-.43c-.15 0-.39.06-.59.28-.2.22-.78.76-.78 1.85 0 1.1.8 2.15.92 2.3.11.14 1.55 2.44 3.86 3.32.55.24.98.39 1.31.5.55.18 1.04.16 1.43.1.43-.06 1.31-.53 1.5-1.04.2-.5.2-.94.14-1.04-.06-.1-.2-.16-.43-.26Z" />
-            </svg>
-          </a>
-          <a className="floating-btn floating-call" href="tel:+442038393300" aria-label="Call now">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" />
-            </svg>
-          </a>
-        </div>
-
-        <footer className="site-footer">
-          <div className="footer-top">
-            <div className="container footer-grid">
-              <div className="footer-brand-block">
-                <a className="brand footer-brand-link" href="#home" aria-label="TAXICABS-247 home">
-                  {renderBrandLogo(true)}
-                </a>
-                <p>Professional taxi and airport transfer service focused on safety, punctuality, and comfort.</p>
-                <div className="footer-social-row">
-                  <a className="footer-social-btn" href="tel:02038393300" aria-label="Call us">
-                    <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" /></svg>
-                  </a>
-                  <a className="footer-social-btn" href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Z" /></svg>
-                  </a>
-                  <a className="footer-social-btn" href="mailto:info@taxicabs-247.co.uk" aria-label="Email us">
-                    <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3V6Zm2 2v.2l7 4.8 7-4.8V8l-7 4.8L5 8Z" /></svg>
-                  </a>
-                </div>
-              </div>
-              <div className="footer-link-group">
-                <h4>Quick Links</h4>
-                <a href="#home">Home</a>
-                <a href="#about">About Us</a>
-                <a href="#services">Our Services</a>
-                <a href="#airport">Airport Transfers</a>
-                <a href="#contact">Contact Us</a>
-              </div>
-              <div className="footer-link-group">
-                <h4>Contact</h4>
-                <a className="footer-contact-item" href="mailto:info@taxicabs-247.co.uk">
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3V6Zm2 2v.2l7 4.8 7-4.8V8l-7 4.8L5 8Z" /></svg>
-                  </span>
-                  <span>info@taxicabs-247.co.uk</span>
-                </a>
-                <a className="footer-contact-item" href="tel:02038393300">
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" /></svg>
-                  </span>
-                  <span>02038393300</span>
-                </a>
-                <a className="footer-contact-item" href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer">
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Z" /></svg>
-                  </span>
-                  <span>07365874733</span>
-                </a>
-              </div>
-              <div className="footer-link-group">
-                <h4>Working Hours</h4>
-                <p className="footer-hours-item">
-                  <span className="footer-hours-day">Mon – Fri</span>
-                  <span className="footer-hours-time">24 / 7</span>
-                </p>
-                <p className="footer-hours-item">
-                  <span className="footer-hours-day">Saturday</span>
-                  <span className="footer-hours-time">24 / 7</span>
-                </p>
-                <p className="footer-hours-item">
-                  <span className="footer-hours-day">Sunday</span>
-                  <span className="footer-hours-time">24 / 7</span>
-                </p>
-                <p className="footer-hours-item">
-                  <span className="footer-hours-day">Holidays</span>
-                  <span className="footer-hours-time">Open</span>
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <div className="container footer-bottom-inner">
-              <p className="copyright">
-                © {new Date().getFullYear()} <span className="copyright-brand">Taxicabs-247</span>. All rights reserved.
-              </p>
-              <div className="footer-bottom-links">
-                <a href="#home">Privacy Policy</a>
-                <a href="#home">Terms of Service</a>
-              </div>
-            </div>
-          </div>
-        </footer>
-      </div>
-    );
-  }
-
-  if (isAirportDetailsPage) {
-    return (
-      <div className="site-shell airport-details-page">
-        <header className="site-header">
-          <div className="container header-content">
-            <a className="brand" href="#home" aria-label="TAXICABS-247 home">
-              {renderBrandLogo()}
-            </a>
-            <button
-              className="menu-toggle"
-              type="button"
-              onClick={() => setIsMenuOpen((prev) => !prev)}
-              aria-expanded={isMenuOpen}
-              aria-label="Toggle menu"
-            >
-              ☰
+            <button className="tw-vid-arrow tw-vid-next" onClick={() => { setVidIdx(i => (i + 1) % 3); setVidPlaying(false); }}>
+              <i className="fas fa-chevron-right"></i>
             </button>
-            <nav className={`main-nav ${isMenuOpen ? 'open' : ''}`} aria-label="Main navigation">
-              <a href="#home" onClick={() => setIsMenuOpen(false)}>Home</a>
-              <a href="#about" onClick={() => setIsMenuOpen(false)}>About Us</a>
-              <a href="#services" onClick={() => setIsMenuOpen(false)}>Our Services</a>
-              <a href="#airport" onClick={() => setIsMenuOpen(false)}>Airport Transfers</a>
-              <a href="#contact" onClick={() => setIsMenuOpen(false)}>Contact Us</a>
-            </nav>
-            <a className="header-contact-link" href="#contact">Contact Us</a>
           </div>
-        </header>
-
-        <main className="airport-details-main">
-          <section
-            className="hero airport-details-home-hero"
-            style={heroStyle}
-          >
-            <div className="hero-overlay" />
-            <div className="container hero-content">
-              <div className="hero-intro">
-                <p className="hero-kicker">Trusted 24/7 Transport Service</p>
-                <h1 className="hero-title">
-                  {selectedAirport
-                    ? selectedAirport.name
-                    : 'Reliable airport transfers and city rides'}
-                </h1>
-                <p className="hero-subtitle">With TAXICABS-247, available 24/7.</p>
-              </div>
-              <div className="quick-actions" role="list">
-                {quickActions.map((action) => (
-                  <a
-                    className={`action-card ${action.className}`}
-                    href={action.href}
-                    key={action.label}
-                    role="listitem"
-                    target={action.external ? '_blank' : undefined}
-                    rel={action.external ? 'noopener noreferrer' : undefined}
-                  >
-                    <span className="action-icon">{action.icon}</span>
-                    <span className="action-text">{action.label}</span>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          <section className="content-section">
-            <div className="container">
-              <p className="section-tag">Airport Transfers</p>
-              <h1 className="airport-details-title">
-                {selectedAirport ? selectedAirport.name : 'Airport Not Found'}
-              </h1>
-              <a className="airport-back-btn" href="#airport">Back To Airport List</a>
-              <div className="airport-details-list">
-                {selectedAirport ? (
-                  <article className="airport-details-item" key={selectedAirport.name}>
-                    <h2>{selectedAirport.name}</h2>
-                    <p>{selectedAirport.desc}</p>
-                  </article>
-                ) : (
-                  <article className="airport-details-item">
-                    <h2>Details unavailable</h2>
-                    <p>
-                      The selected airport could not be found. Please return to
-                      the airport transfers section and choose an airport again.
-                    </p>
-                  </article>
-                )}
-              </div>
-            </div>
-          </section>
-
-          <section className="content-section contact" id="contact">
-            <div className="container">
-              <p className="section-tag">Contact Us</p>
-              <h2>Need airport booking assistance?</h2>
-              <div className="contact-panel">
-                <div className="contact-primary">
-                  <div className="contact-call-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                      <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" />
-                    </svg>
-                  </div>
-                  <div className="contact-main-copy">
-                    <p className="contact-support-line">We are open 24 hours throughout the year.</p>
-                    <a className="contact-phone-link" href="tel:02038393300">Call us anytime at 02038393300</a>
-                    <p className="contact-note">Fast support for instant booking and custom quotes.</p>
-                  </div>
-                </div>
-
-                <div className="contact-methods">
-                  <article className="contact-method-card">
-                    <span className="contact-method-label">Call</span>
-                    <a href="tel:02038393300">02038393300</a>
-                  </article>
-                  <article className="contact-method-card">
-                    <span className="contact-method-label">Email</span>
-                    <a href="mailto:info@taxicabs-247.co.uk">info@taxicabs-247.co.uk</a>
-                  </article>
-                  <article className="contact-method-card">
-                    <span className="contact-method-label">WhatsApp</span>
-                    <a href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer">07365874733</a>
-                  </article>
-                  <article className="contact-method-card">
-                    <span className="contact-method-label">Address</span>
-                    <p>UK</p>
-                  </article>
-                </div>
-              </div>
-            </div>
-          </section>
-        </main>
-
-        {renderMobileCallStrip()}
-
-        <div className="floating-contact" aria-label="Quick contact actions">
-          <a
-            className="floating-btn floating-whatsapp"
-            href="https://wa.me/447365874733"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Zm0 17.63c-1.5 0-2.98-.4-4.26-1.17l-.3-.18-3.13 1.03 1.03-3.03-.2-.31a7.53 7.53 0 0 1-1.2-4.05c0-4.17 3.47-7.57 7.75-7.57 4.27 0 7.75 3.4 7.75 7.57 0 4.18-3.47 7.57-7.74 7.57Zm4.14-5.66c-.22-.1-1.31-.64-1.52-.71-.2-.08-.35-.1-.5.1-.15.22-.58.7-.7.84-.13.16-.26.18-.48.06-.22-.1-.94-.34-1.78-1.08-.66-.58-1.1-1.3-1.23-1.52-.13-.22-.01-.33.1-.44.1-.1.22-.26.33-.39.11-.12.15-.22.23-.36.08-.16.03-.28-.02-.4-.05-.1-.5-1.2-.68-1.65-.18-.42-.36-.36-.5-.37h-.43c-.15 0-.39.06-.59.28-.2.22-.78.76-.78 1.85 0 1.1.8 2.15.92 2.3.11.14 1.55 2.44 3.86 3.32.55.24.98.39 1.31.5.55.18 1.04.16 1.43.1.43-.06 1.31-.53 1.5-1.04.2-.5.2-.94.14-1.04-.06-.1-.2-.16-.43-.26Z" />
-            </svg>
-          </a>
-          <a
-            className="floating-btn floating-call"
-            href="tel:+442038393300"
-            aria-label="Call now"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" />
-            </svg>
-          </a>
+          <p className="tw-vid-label">Video {vidIdx + 1} / 3 — Click to play</p>
         </div>
+      </section>
 
-        <footer className="site-footer">
-          <div className="footer-top">
-            <div className="container footer-grid">
-              <div className="footer-brand-block">
-                <a className="brand footer-brand-link" href="#home" aria-label="TAXICABS-247 home">
-                  {renderBrandLogo(true)}
-                </a>
-                <p>
-                  Professional taxi and airport transfer service focused on safety,
-                  punctuality, and comfort.
-                </p>
-                <div className="footer-social-row">
-                  <a className="footer-social-btn" href="tel:02038393300" aria-label="Call us">
-                    <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" /></svg>
-                  </a>
-                  <a className="footer-social-btn" href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Z" /></svg>
-                  </a>
-                  <a className="footer-social-btn" href="mailto:info@taxicabs-247.co.uk" aria-label="Email us">
-                    <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3V6Zm2 2v.2l7 4.8 7-4.8V8l-7 4.8L5 8Z" /></svg>
-                  </a>
+      {/* ====== BLOG ====== */}
+      <section className="tw-blog" id="blog">
+        <div className="tw-container">
+          <div className="tw-section-header">
+            <span className="tw-section-sub">THE JOURNAL</span>
+            <h2 className="tw-section-title">RECENT BLOG POSTS</h2>
+          </div>
+          <div className="tw-blog-grid">
+            {BLOG_POSTS.map(post => (
+              <div className="tw-blog-card" key={post.id}>
+                <div className="tw-blog-thumb-wrap">
+                  <img className="tw-blog-thumb" src={post.img} alt={post.title} />
+                  <span className="tw-blog-cat">{post.category}</span>
                 </div>
-              </div>
-              <div className="footer-link-group">
-                <h4>Quick Links</h4>
-                <a href="#home">Home</a>
-                <a href="#about">About Us</a>
-                <a href="#services">Our Services</a>
-                <a href="#airport">Airport Transfers</a>
-                <a href="#contact">Contact Us</a>
-              </div>
-              <div className="footer-link-group">
-                <h4>Contact</h4>
-                <a className="footer-contact-item" href="mailto:info@taxicabs-247.co.uk">
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3V6Zm2 2v.2l7 4.8 7-4.8V8l-7 4.8L5 8Z" /></svg>
-                  </span>
-                  <span>info@taxicabs-247.co.uk</span>
-                </a>
-                <a className="footer-contact-item" href="tel:02038393300">
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" /></svg>
-                  </span>
-                  <span>02038393300</span>
-                </a>
-                <a className="footer-contact-item" href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer">
-                  <span className="footer-contact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Z" /></svg>
-                  </span>
-                  <span>07365874733</span>
-                </a>
-              </div>
-              <div className="footer-link-group">
-                <h4>Working Hours</h4>
-                <p className="footer-hours-item">
-                  <span className="footer-hours-day">Mon – Fri</span>
-                  <span className="footer-hours-time">24 / 7</span>
-                </p>
-                <p className="footer-hours-item">
-                  <span className="footer-hours-day">Saturday</span>
-                  <span className="footer-hours-time">24 / 7</span>
-                </p>
-                <p className="footer-hours-item">
-                  <span className="footer-hours-day">Sunday</span>
-                  <span className="footer-hours-time">24 / 7</span>
-                </p>
-                <p className="footer-hours-item">
-                  <span className="footer-hours-day">Holidays</span>
-                  <span className="footer-hours-time">Open</span>
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="footer-bottom">
-            <div className="container footer-bottom-inner">
-              <p className="copyright">
-                © {new Date().getFullYear()} <span className="copyright-brand">Taxicabs-247</span>. All rights reserved.
-              </p>
-              <div className="footer-bottom-links">
-                <a href="#home">Privacy Policy</a>
-                <a href="#home">Terms of Service</a>
-              </div>
-            </div>
-          </div>
-        </footer>
-      </div>
-    );
-  }
-
-  return (
-    <div className="site-shell">
-      <header className="site-header">
-        <div className="container header-content">
-          <a className="brand" href="#home" aria-label="TAXICABS-247 home">
-            {renderBrandLogo()}
-          </a>
-
-          <button
-            className="menu-toggle"
-            type="button"
-            onClick={() => setIsMenuOpen((prev) => !prev)}
-            aria-expanded={isMenuOpen}
-            aria-label="Toggle menu"
-          >
-            ☰
-          </button>
-
-          <nav className={`main-nav ${isMenuOpen ? 'open' : ''}`} aria-label="Main navigation">
-            <a href="#home" onClick={() => setIsMenuOpen(false)}>Home</a>
-            <a href="#about" onClick={() => setIsMenuOpen(false)}>About Us</a>
-            <a href="#services" onClick={() => setIsMenuOpen(false)}>Our Services</a>
-            <a href="#airport" onClick={() => setIsMenuOpen(false)}>Airport Transfers</a>
-            <a href="#contact" onClick={() => setIsMenuOpen(false)}>Contact Us</a>
-          </nav>
-
-          <a className="header-contact-link" href="#contact">Contact Us</a>
-        </div>
-      </header>
-
-      <main>
-        <section className="hero" id="home" style={heroStyle}>
-          <div className="hero-overlay" />
-          <div className="container hero-content">
-            <div className="hero-intro">
-              <p className="hero-kicker">Trusted 24/7 Transport Service</p>
-              <h1 className="hero-title">Reliable airport transfers and city rides</h1>
-              <p className="hero-subtitle">With TAXICABS-247, available 24/7.</p>
-            </div>
-            <div className="quick-actions" role="list">
-              {quickActions.map((action) => (
-                <a
-                  className={`action-card ${action.className}`}
-                  href={action.href}
-                  key={action.label}
-                  role="listitem"
-                  target={action.external ? '_blank' : undefined}
-                  rel={action.external ? 'noopener noreferrer' : undefined}
-                >
-                  <span className="action-icon">{action.icon}</span>
-                  <span className="action-text">{action.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {renderExperienceBand('top')}
-
-        <section className="content-section" id="about">
-          <div className="container about-layout">
-            <div className="about-main">
-              <p className="section-tag">About Us</p>
-              <h2>About TAXICABS-247</h2>
-              <p className="about-intro">
-                TAXICABS-247 is a trusted provider of minicab services, operating
-                24/7 to meet diverse travel needs. With a strong commitment to
-                safety and professionalism, our drivers are fully licensed and
-                DBS-checked for complete passenger peace of mind.
-              </p>
-              <p>
-                We offer a practical and affordable alternative to Black Cabs,
-                with fares up to 35% lower without compromising on quality,
-                comfort, or reliability.
-              </p>
-
-              <h3>What We Do</h3>
-              <p>
-                We provide comprehensive transport solutions including local
-                trips, airport transfers, and wheelchair-accessible travel. Our
-                fleet includes Saloon Cars, Executive Cars, MPVs, and 6 to
-                8-seater minibuses to support all group sizes and requirements.
-              </p>
-
-              <h3>What We Offer</h3>
-              <ul className="about-offer-list">
-                <li>24/7 service available day and night</li>
-                <li>Fully licensed and DBS-checked drivers</li>
-                <li>Wheelchair-accessible vehicle options</li>
-                <li>Airport transfers for Heathrow, Gatwick, Stansted, Luton, and London City Airport</li>
-                <li>Fast booking via web or call on 02038393300</li>
-              </ul>
-            </div>
-
-            <div className="about-blocks">
-              <article className="about-card">
-                <h3>Our Mission</h3>
-                <p>
-                  To provide safe, reliable, and affordable transportation
-                  services through skilled drivers, a modern fleet, and
-                  customer-first support for stress-free daily and airport
-                  journeys.
-                </p>
-              </article>
-              <article className="about-card">
-                <h3>Our Vision</h3>
-                <p>
-                  To be the most trusted and preferred TAXICABS-247 service,
-                  recognized for safety, affordability, and customer
-                  satisfaction while continuously improving booking and travel
-                  experiences.
-                </p>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="content-section services" id="services">
-          <div className="container">
-            <p className="section-tag">Our Services</p>
-            <h2>What We Offer</h2>
-            <p className="services-sub">Professional transport solutions available 24/7 across TAXICABS-247 and beyond.</p>
-            <div className="service-grid-pro">
-              {[
-                {
-                  title: 'Airport Transfers',
-                  desc: 'TAXICABS-247 provides reliable and on-time airport transfer services in Edinburgh, ensuring passengers reach their destination without any stress or delay. TAXICABS-247 focuses on comfort, punctuality, and smooth travel experience for both arrivals and departures. With professional drivers and well-maintained vehicles, TAXICABS-247 makes airport journeys easy and dependable.',
-                  img: 'Airport Transfers.jpg',
-                },
-                {
-                  title: 'Free Child & Baby Seats',
-                  desc: 'TAXICABS-247 offers free child and baby seat facilities in Edinburgh to ensure safe and secure travel for families with young children. TAXICABS-247 prioritizes passenger safety by providing properly fitted seats for infants and kids. Families can enjoy comfortable journeys knowing TAXICABS-247 takes care of their safety needs.',
-                  img: 'Free Child & Baby Seats.jpg',
-                },
-                {
-                  title: 'Meet & Greet Service',
-                  desc: 'TAXICABS-247 provides a professional meet & greet service at Edinburgh airport where drivers warmly welcome passengers upon arrival. TAXICABS-247 assists with luggage handling and guides passengers smoothly to their vehicles. This service ensures a stress-free and welcoming airport experience with TAXICABS-247.',
-                  img: 'Meet & Greet Service.jpg',
-                },
-                {
-                  title: '24/7 Taxi Service',
-                  desc: 'TAXICABS-247 operates a 24/7 taxi service in Edinburgh, allowing passengers to book rides at any time of the day or night. TAXICABS-247 ensures that transportation is always available, regardless of time or urgency. With round-the-clock service, TAXICABS-247 provides maximum convenience for all customers.',
-                  img: '247 Taxi Service.jfif',
-                },
-                {
-                  title: 'Executive & Business Travel',
-                  desc: 'TAXICABS-247 offers premium executive and business travel services in Edinburgh designed for corporate clients and professionals. TAXICABS-247 ensures privacy, comfort, and high-quality service for meetings, conferences, and official trips. Business travelers rely on TAXICABS-247 for a smooth and professional travel experience.',
-                  img: 'Executive & Business Travel.webp',
-                },
-                {
-                  title: 'City-to-City Transfers',
-                  desc: 'TAXICABS-247 provides reliable city-to-city transfer services from Edinburgh, making intercity travel simple and comfortable. TAXICABS-247 ensures safe long-distance journeys with experienced drivers and well-maintained vehicles. Passengers can travel between cities with confidence using TAXICABS-247.',
-                  img: 'City-to-City Transfers.jpg',
-                },
-                {
-                  title: 'Minibus & Group Travel',
-                  desc: 'TAXICABS-247 offers spacious minibus and group travel services in Edinburgh, perfect for families, events, and group tours. TAXICABS-247 provides comfortable seating and ample space for multiple passengers and luggage. Group travel becomes easy and enjoyable with TAXICABS-247.',
-                  img: 'Minibus & Group Travel.jpg',
-                },
-                {
-                  title: 'Wheelchair Accessible Vehicles',
-                  desc: 'TAXICABS-247 provides wheelchair accessible vehicles in Edinburgh to ensure inclusive and comfortable travel for all passengers. TAXICABS-247 is committed to supporting passengers with mobility needs through specially designed vehicles. Everyone can travel safely and independently with TAXICABS-247.',
-                  img: 'Wheelchair Accessible.webp',
-                },
-                {
-                  title: 'Pet-Friendly Taxi Service',
-                  desc: 'TAXICABS-247 offers pet-friendly taxi services in Edinburgh, allowing passengers to travel with their pets comfortably. TAXICABS-247 ensures a safe and relaxed environment for both passengers and their animals. Pet owners can travel without worry using TAXICABS-247.',
-                  img: 'Pet-Friendly Service.jpg',
-                },
-                {
-                  title: 'Courier & Parcel Delivery',
-                  desc: 'TAXICABS-247 provides fast and secure courier and parcel delivery services in Edinburgh for both personal and business needs. TAXICABS-247 ensures safe handling and timely delivery of packages across the city. Customers trust TAXICABS-247 for reliable delivery solutions.',
-                  img: 'Courier & Parcel Delivery.webp',
-                },
-                {
-                  title: 'Long Distance Journeys',
-                  desc: 'TAXICABS-247 offers long-distance travel services from Edinburgh with comfort and safety as top priorities. TAXICABS-247 uses experienced drivers to ensure smooth journeys over long routes. Passengers can relax and enjoy stress-free travel with TAXICABS-247.',
-                  img: 'Long Distance Journeys.webp',
-                },
-                {
-                  title: 'Easy Online Booking',
-                  desc: 'TAXICABS-247 provides an easy online booking system in Edinburgh, making ride reservations quick and simple. TAXICABS-247 allows customers to book taxis within minutes through a user-friendly platform. Convenience and efficiency are the main focus of TAXICABS-247.',
-                  img: 'Easy Online Booking.png',
-                },
-                {
-                  title: 'Secure Online Payments',
-                  desc: 'TAXICABS-247 supports secure online payment options in Edinburgh for safe and hassle-free transactions. TAXICABS-247 ensures all payments are protected with advanced security systems. Customers can pay confidently using TAXICABS-247.',
-                  img: 'Secure Online Payments.jpg',
-                },
-                {
-                  title: 'Extra Luggage Transfers',
-                  desc: 'TAXICABS-247 accommodates extra luggage in Edinburgh, making travel easier for passengers with heavy or additional baggage. TAXICABS-247 provides vehicles with sufficient space for all luggage needs. Passengers can travel comfortably without luggage concerns using TAXICABS-247.',
-                  img: 'Extra Luggage Transfers.jpg',
-                },
-                {
-                  title: 'Flight Monitoring & Delay Tracking',
-                  desc: 'TAXICABS-247 offers real-time flight monitoring in Edinburgh to adjust pickup times according to delays or early arrivals. TAXICABS-247 ensures drivers are always updated with flight schedules for smooth coordination. This service guarantees a stress-free airport pickup experience with TAXICABS-247.',
-                  img: 'Flight Monitoring.jpg',
-                },
-              ].map((svc) => (
-                <article className="svc-card" key={svc.title}>
-                  <div className="svc-img-slot">
-                    <img
-                      src={`${process.env.PUBLIC_URL}/images/${encodeURIComponent(svc.img)}`}
-                      alt={svc.title}
-                      className="svc-img"
-                    />
+                <div className="tw-blog-body">
+                  <div className="tw-blog-meta">
+                    <span><i className="far fa-calendar-alt"></i> {post.date}</span>
+                    <span><i className="far fa-user"></i> {post.author}</span>
                   </div>
-                  <div className="svc-body">
-                    <h3>{svc.title}</h3>
-                    <p>{svc.desc}</p>
-                    <a
-                      className="airport-read-more"
-                      href={`#/service-details/${getServiceSlug(svc.title)}`}
-                    >
-                      {svc.title}
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="content-section airport-section" id="airport">
-          <div className="container">
-            <p className="section-tag">Airport Transfers</p>
-            <h2>Reliable Airport Transfers</h2>
-
-            <div className="airport-hero">
-              <div className="airport-hero-image-wrap">
-                <img
-                  src={`${process.env.PUBLIC_URL}/images/Airport%20Transfersslider.jpg`}
-                  alt="TAXICABS-247 airport transfer service"
-                  className="airport-hero-image"
-                />
-              </div>
-              <div className="airport-hero-content">
-                <p>
-                  TAXICABS-247 provides reliable and professional airport
-                  transfer services in Edinburgh, ensuring a smooth and
-                  stress-free journey for every passenger. TAXICABS-247 focuses
-                  on punctuality, offering on-time pickups and drop-offs so you
-                  never have to worry about missing a flight. With experienced
-                  drivers and comfortable vehicles, TAXICABS-247 guarantees a
-                  safe and relaxing travel experience.
-                </p>
-                <p>
-                  Whether you are traveling for business or leisure, TAXICABS-247
-                  Cabs makes airport transportation simple, convenient, and
-                  dependable. Additionally, TAXICABS-247 monitors flight
-                  schedules to adjust pickup times according to delays or early
-                  arrivals, ensuring maximum convenience for customers.
-                </p>
-              </div>
-            </div>
-
-            <div className="airport-list-grid">
-              {AIRPORTS.map((airport) => (
-                <article className="airport-item" key={airport.name}>
-                  <h3>{airport.name}</h3>
-                  <p>{airport.desc}</p>
-                  <a
-                    className="airport-read-more"
-                    href={`#/airport-details/${getAirportSlug(airport.name)}`}
-                  >
-                    Read More
-                  </a>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="content-section contact" id="contact">
-          <div className="container">
-            <p className="section-tag">Contact Us</p>
-            <h2>Have a question or need a custom quote?</h2>
-            <div className="contact-panel">
-              <div className="contact-primary">
-                <div className="contact-call-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" />
-                  </svg>
-                </div>
-                <div className="contact-main-copy">
-                  <p className="contact-support-line">We are open 24 hours throughout the year.</p>
-                  <a className="contact-phone-link" href="tel:02038393300">Call us anytime at 02038393300</a>
-                  <p className="contact-note">Fast support for instant booking and custom quotes.</p>
+                  <h4>{post.title}</h4>
+                  <p>{post.excerpt}</p>
+                  <a href="#" className="tw-btn-read" onClick={e => { e.preventDefault(); setBlogPost(post); window.scrollTo({top:0,behavior:'smooth'}); }}>READ MORE <i className="fas fa-arrow-right"></i></a>
                 </div>
               </div>
-
-              <div className="contact-methods">
-                <article className="contact-method-card">
-                  <span className="contact-method-label">Call</span>
-                  <a href="tel:02038393300">02038393300</a>
-                </article>
-                <article className="contact-method-card">
-                  <span className="contact-method-label">Email</span>
-                  <a href="mailto:info@taxicabs-247.co.uk">info@taxicabs-247.co.uk</a>
-                </article>
-                <article className="contact-method-card">
-                  <span className="contact-method-label">WhatsApp</span>
-                  <a href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer">07365874733</a>
-                </article>
-                <article className="contact-method-card">
-                  <span className="contact-method-label">Address</span>
-                  <p>UK</p>
-                </article>
-              </div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {renderMobileCallStrip()}
-
-      <div className="floating-contact" aria-label="Quick contact actions">
-        <a
-          className="floating-btn floating-whatsapp"
-          href="https://wa.me/447365874733"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat on WhatsApp"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Zm0 17.63c-1.5 0-2.98-.4-4.26-1.17l-.3-.18-3.13 1.03 1.03-3.03-.2-.31a7.53 7.53 0 0 1-1.2-4.05c0-4.17 3.47-7.57 7.75-7.57 4.27 0 7.75 3.4 7.75 7.57 0 4.18-3.47 7.57-7.74 7.57Zm4.14-5.66c-.22-.1-1.31-.64-1.52-.71-.2-.08-.35-.1-.5.1-.15.22-.58.7-.7.84-.13.16-.26.18-.48.06-.22-.1-.94-.34-1.78-1.08-.66-.58-1.1-1.3-1.23-1.52-.13-.22-.01-.33.1-.44.1-.1.22-.26.33-.39.11-.12.15-.22.23-.36.08-.16.03-.28-.02-.4-.05-.1-.5-1.2-.68-1.65-.18-.42-.36-.36-.5-.37h-.43c-.15 0-.39.06-.59.28-.2.22-.78.76-.78 1.85 0 1.1.8 2.15.92 2.3.11.14 1.55 2.44 3.86 3.32.55.24.98.39 1.31.5.55.18 1.04.16 1.43.1.43-.06 1.31-.53 1.5-1.04.2-.5.2-.94.14-1.04-.06-.1-.2-.16-.43-.26Z" />
-          </svg>
-        </a>
-        <a
-          className="floating-btn floating-call"
-          href="tel:+442038393300"
-          aria-label="Call now"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" />
-          </svg>
-        </a>
-      </div>
-
-      <footer className="site-footer">
-        <div className="footer-top">
-          <div className="container footer-grid">
-            <div className="footer-brand-block">
-              <a className="brand footer-brand-link" href="#home" aria-label="TAXICABS-247 home">
-                {renderBrandLogo(true)}
-              </a>
-              <p>
-                Professional taxi and airport transfer service focused on safety,
-                punctuality, and comfort.
-              </p>
-              <div className="footer-social-row">
-                <a className="footer-social-btn" href="tel:02038393300" aria-label="Call us">
-                  <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" /></svg>
-                </a>
-                <a className="footer-social-btn" href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                  <svg viewBox="0 0 24 24"><path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Z" /></svg>
-                </a>
-                <a className="footer-social-btn" href="mailto:info@taxicabs-247.co.uk" aria-label="Email us">
-                  <svg viewBox="0 0 24 24"><path d="M3 6h18v12H3V6Zm2 2v.2l7 4.8 7-4.8V8l-7 4.8L5 8Z" /></svg>
-                </a>
-              </div>
-            </div>
-            <div className="footer-link-group">
-              <h4>Quick Links</h4>
-              <a href="#home">Home</a>
-              <a href="#about">About Us</a>
-              <a href="#services">Our Services</a>
-              <a href="#airport">Airport Transfers</a>
-              <a href="#contact">Contact Us</a>
-            </div>
-            <div className="footer-link-group">
-              <h4>Contact</h4>
-              <a className="footer-contact-item" href="mailto:info@taxicabs-247.co.uk">
-                <span className="footer-contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M3 6h18v12H3V6Zm2 2v.2l7 4.8 7-4.8V8l-7 4.8L5 8Z" />
-                  </svg>
-                </span>
-                <span>info@taxicabs-247.co.uk</span>
-              </a>
-              <a className="footer-contact-item" href="tel:02038393300">
-                <span className="footer-contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M6.6 10.8a15.6 15.6 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.3 11.3 0 0 0 3.56.57 1 1 0 0 1 1 1V21a1 1 0 0 1-1 1A18 18 0 0 1 2 4a1 1 0 0 1 1-1h4.27a1 1 0 0 1 1 1c0 1.22.2 2.41.57 3.56a1 1 0 0 1-.24 1L6.6 10.8Z" />
-                  </svg>
-                </span>
-                <span>02038393300</span>
-              </a>
-              <a className="footer-contact-item" href="https://wa.me/447365874733" target="_blank" rel="noopener noreferrer">
-                <span className="footer-contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path d="M12.04 2C6.6 2 2.2 6.3 2.2 11.62c0 1.96.6 3.78 1.64 5.3L2 22l5.27-1.73a10.03 10.03 0 0 0 4.77 1.2h.01c5.43 0 9.84-4.3 9.84-9.63C21.89 6.3 17.48 2 12.04 2Z" />
-                  </svg>
-                </span>
-                <span>07365874733</span>
-              </a>
-            </div>
-            <div className="footer-link-group">
-              <h4>Working Hours</h4>
-              <p className="footer-hours-item">
-                <span className="footer-hours-day">Mon – Fri</span>
-                <span className="footer-hours-time">24 / 7</span>
-              </p>
-              <p className="footer-hours-item">
-                <span className="footer-hours-day">Saturday</span>
-                <span className="footer-hours-time">24 / 7</span>
-              </p>
-              <p className="footer-hours-item">
-                <span className="footer-hours-day">Sunday</span>
-                <span className="footer-hours-time">24 / 7</span>
-              </p>
-              <p className="footer-hours-item">
-                <span className="footer-hours-day">Holidays</span>
-                <span className="footer-hours-time">Open</span>
-              </p>
-            </div>
+            ))}
           </div>
         </div>
-        <div className="footer-bottom">
-          <div className="container footer-bottom-inner">
-            <p className="copyright">
-              © {new Date().getFullYear()} <span className="copyright-brand">Taxicabs-247</span>. All rights reserved.
+      </section>
+
+      {/* ====== CONTACT US SECTION ====== */}
+      <section className="tw-contact-section" id="contact-section">
+        <div className="tw-container">
+          <div className="tw-section-header">
+            <span className="tw-section-sub">GET IN TOUCH</span>
+            <h2 className="tw-section-title">CONTACT US</h2>
+          </div>
+          <div className="tw-contact-grid">
+            <div className="tw-contact-cards-full">
+              <div className="tw-contact-card">
+                <div className="tw-contact-card-icon"><i className="fas fa-store"></i></div>
+                <div>
+                  <h4>Shop Name</h4>
+                  <p>Imperial Tyres #1</p>
+                </div>
+              </div>
+              <div className="tw-contact-card">
+                <div className="tw-contact-card-icon"><i className="fas fa-phone"></i></div>
+                <div>
+                  <h4>Phone Number</h4>
+                  <p><a href="tel:03003456447">0300-3456447</a></p>
+                </div>
+              </div>
+              <div className="tw-contact-card">
+                <div className="tw-contact-card-icon"><i className="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <h4>Our Address</h4>
+                  <p><a href="https://share.google/wxQBLBfxg5SEk1Ykm" target="_blank" rel="noopener noreferrer">Kashmir Road, Shop 128-B<br/>Saddar, Rawalpindi</a></p>
+                </div>
+              </div>
+              <div className="tw-contact-card">
+                <div className="tw-contact-card-icon"><i className="fas fa-envelope"></i></div>
+                <div>
+                  <h4>Email Address</h4>
+                  <p><a href="mailto:Imperialtyres4@gmail.com">Imperialtyres4@gmail.com</a></p>
+                </div>
+              </div>
+              <div className="tw-contact-card">
+                <div className="tw-contact-card-icon"><i className="far fa-clock"></i></div>
+                <div>
+                  <h4>Working Hours</h4>
+                  <p>Monday – Saturday<br/>9:00 AM – 9:00 PM</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* Map bar */}
+          <div className="tw-map-bar">
+            <div className="tw-map-label">
+              <i className="fas fa-map-marker-alt"></i>
+              <span>Kashmir Road, Shop 128-B Saddar, Rawalpindi — <strong>Imperial Tyres #1</strong></span>
+            </div>
+            <a
+              href="https://share.google/wxQBLBfxg5SEk1Ykm"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="tw-visit-btn"
+            >
+              <i className="fas fa-directions"></i> Visit Our Shop
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ====== FOOTER ====== */}
+      <footer className="tw-footer" id="contact">
+        <div className="tw-footer-inner">
+          <div className="tw-footer-col">
+            <a href="#" className="tw-footer-logo">
+              <img src={LOGO} alt="Imperial Tyres" />
+            </a>
+            <p style={{color:'#888', fontSize:'13px', lineHeight:'1.8', marginTop:'10px'}}>
+              Imperial Tyres #1 — Your trusted tire &amp; wheel specialists in Rawalpindi. Quality products and professional service since day one.
             </p>
-            <div className="footer-bottom-links">
-              <a href="#home">Privacy Policy</a>
-              <a href="#home">Terms of Service</a>
-            </div>
           </div>
+          <div className="tw-footer-col tw-footer-contact">
+            <h4>GET IN TOUCH</h4>
+            <p><strong>PHONE:</strong> 0300-3456447</p>
+            <p><strong>EMAIL:</strong> Imperialtyres4@gmail.com</p>
+            <p><strong>ADDRESS:</strong> Kashmir Road, Shop 128-B Saddar, Rawalpindi</p>
+            <p><strong>SHOP:</strong> Imperial Tyres #1</p>
+            <p><strong>HOURS:</strong> 9 AM – 9 PM</p>
+          </div>
+          <div className="tw-footer-col">
+            <h4>QUICK LINKS</h4>
+            <ul className="tw-footer-links-list">
+              <li><a href="#home"><i className="fas fa-chevron-right"></i> Home</a></li>
+              <li><a href="#about"><i className="fas fa-chevron-right"></i> About Us</a></li>
+              <li><a href="#services"><i className="fas fa-chevron-right"></i> Services</a></li>
+              <li><a href="#products"><i className="fas fa-chevron-right"></i> Shop</a></li>
+              <li><a href="#blog"><i className="fas fa-chevron-right"></i> Blog</a></li>
+              <li><a href="#contact-section"><i className="fas fa-chevron-right"></i> Contact Us</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="tw-footer-bottom">
+          <div className="tw-footer-bottom-links">
+            <a href="#home">Home</a>
+            <a href="#blog">Blog</a>
+            <a href="#contact-section">Contact Us</a>
+          </div>
+          <p className="tw-copyright">&copy; {new Date().getFullYear()} Imperial Tyres #1. All rights reserved.</p>
         </div>
       </footer>
+      </>)}
+
+      {/* ====== BLOG POST READER ====== */}
+      {blogPost && (
+        <div className="tw-blog-reader-overlay" onClick={() => setBlogPost(null)}>
+          <div className="tw-blog-reader" onClick={e => e.stopPropagation()}>
+            <button className="tw-blog-reader-close" onClick={() => setBlogPost(null)}>
+              <i className="fas fa-times"></i>
+            </button>
+            {/* Hero Image */}
+            <div className="tw-blog-reader-hero" style={{backgroundImage:`url('${blogPost.img}')`}}>
+              <div className="tw-blog-reader-hero-overlay"></div>
+              <div className="tw-blog-reader-hero-content">
+                <span className="tw-blog-cat">{blogPost.category}</span>
+                <h1>{blogPost.title}</h1>
+                <div className="tw-blog-reader-meta">
+                  <span><i className="far fa-calendar-alt"></i> {blogPost.date}</span>
+                  <span><i className="far fa-user"></i> {blogPost.author}</span>
+                </div>
+              </div>
+            </div>
+            {/* Article Body */}
+            <div className="tw-blog-reader-body">
+              {blogPost.content.map((block, i) => {
+                if (block.type === 'p')    return <p key={i}>{block.text}</p>;
+                if (block.type === 'h3')   return <h3 key={i}>{block.text}</h3>;
+                if (block.type === 'list') return (
+                  <ul key={i} className="tw-blog-reader-list">
+                    {block.items.map((item, j) => <li key={j}><i className="fas fa-check-circle"></i>{item}</li>)}
+                  </ul>
+                );
+                if (block.type === 'tip') return (
+                  <div key={i} className="tw-blog-reader-tip">
+                    <i className="fas fa-lightbulb"></i>
+                    <span>{block.text}</span>
+                  </div>
+                );
+                return null;
+              })}
+              {/* CTA at bottom */}
+              <div className="tw-blog-reader-cta">
+                <h4>Need Tires? Visit Imperial Tyres #1</h4>
+                <p>Kashmir Road Shop 128-B, Saddar Rawalpindi &nbsp;|&nbsp; 0300-3456447</p>
+                <div className="tw-blog-reader-cta-btns">
+                  <a href="tel:03003456447" className="tw-hero-btn"><i className="fas fa-phone"></i> Call Now</a>
+                  <a href="https://wa.me/923003456447" target="_blank" rel="noopener noreferrer" className="tw-hero-btn-outline"><i className="fab fa-whatsapp"></i> WhatsApp</a>
+                  <button className="tw-hero-btn-outline" onClick={() => setBlogPost(null)}><i className="fas fa-arrow-left"></i> Back to Blog</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====== FINDER RESULTS MODAL ====== */}
+      {finderResults && (
+        <div className="tw-qv-overlay" onClick={() => setFinderResults(null)}>
+          <div className="tw-finder-modal" onClick={e => e.stopPropagation()}>
+            <button className="tw-qv-close" onClick={() => setFinderResults(null)}>
+              <i className="fas fa-times"></i>
+            </button>
+            <div className="tw-finder-modal-header">
+              <i className="fas fa-search"></i>
+              <div>
+                <h2>Results for <span>{finderResults.size}</span></h2>
+                <p>{finderResults.items.length > 0 ? `${finderResults.items.length} tire${finderResults.items.length !== 1 ? 's' : ''} found in our shop` : 'Available at our shop — contact us to order!'}</p>
+              </div>
+            </div>
+            {finderResults.items.length === 0 ? (
+              <div className="tw-finder-no-results">
+                <i className="fas fa-check-circle" style={{color:'#c9a84c'}}></i>
+                <h3>In Stock — Available at Our Shop!</h3>
+                <p>Size <strong style={{color:'#c9a84c'}}>{finderResults.size}</strong> available hai hamare shop mai. Abhi contact karo aur order karo!</p>
+                <div className="tw-finder-no-btns">
+                  <a href="tel:03003456447" className="tw-qv-btn tw-qv-call"><i className="fas fa-phone"></i> Call Us Now</a>
+                  <a href="https://wa.me/923003456447" target="_blank" rel="noopener noreferrer" className="tw-qv-btn tw-qv-wa"><i className="fab fa-whatsapp"></i> WhatsApp</a>
+                  <a href="https://share.google/wxQBLBfxg5SEk1Ykm" target="_blank" rel="noopener noreferrer" className="tw-qv-btn tw-qv-visit"><i className="fas fa-store"></i> Visit Shop</a>
+                </div>
+              </div>
+            ) : (
+              <div className="tw-finder-results-grid">
+                {finderResults.items.map(p => (
+                  <div key={p.id} className="tw-finder-result-card" onClick={() => { setFinderResults(null); setQuickView(p); }}>
+                    <div className="tw-finder-result-img">
+                      <img src={p.img} alt={p.name} />
+                    </div>
+                    <div className="tw-finder-result-info">
+                      <span className="tw-finder-result-brand">{p.brand}</span>
+                      <h4>{p.name}</h4>
+                      <div className="tw-finder-result-meta">
+                        <span><i className="fas fa-check-circle"></i> In Stock</span>
+                        <span><i className="fas fa-map-marker-alt"></i> Saddar, Rawalpindi</span>
+                      </div>
+                      <button className="tw-finder-result-btn">Quick View</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ====== QUICK VIEW MODAL ====== */}
+      {quickView && (
+        <div className="tw-qv-overlay" onClick={() => setQuickView(null)}>
+          <div className="tw-qv-modal" onClick={e => e.stopPropagation()}>
+            <button className="tw-qv-close" onClick={() => setQuickView(null)}>
+              <i className="fas fa-times"></i>
+            </button>
+            <div className="tw-qv-inner">
+              <div className="tw-qv-img">
+                <img src={quickView.img} alt={quickView.name} />
+              </div>
+              <div className="tw-qv-details">
+                <span className="tw-qv-brand">{quickView.brand}</span>
+                <h2 className="tw-qv-title">{quickView.name}</h2>
+                <div className="tw-qv-divider"></div>
+                <div className="tw-qv-info-row">
+                  <i className="fas fa-check-circle"></i>
+                  <span>In Stock — Available at our shop</span>
+                </div>
+                <div className="tw-qv-info-row">
+                  <i className="fas fa-map-marker-alt"></i>
+                  <span>Kashmir Road Shop 128-B, Saddar Rawalpindi</span>
+                </div>
+                <div className="tw-qv-info-row">
+                  <i className="fas fa-phone"></i>
+                  <span>0300-3456447</span>
+                </div>
+                <div className="tw-qv-actions">
+                  <a href="tel:03003456447" className="tw-qv-btn tw-qv-call">
+                    <i className="fas fa-phone"></i> Call to Order
+                  </a>
+                  <a href="https://wa.me/923003456447" target="_blank" rel="noopener noreferrer" className="tw-qv-btn tw-qv-wa">
+                    <i className="fab fa-whatsapp"></i> WhatsApp
+                  </a>
+                  <a href="https://share.google/wxQBLBfxg5SEk1Ykm" target="_blank" rel="noopener noreferrer" className="tw-qv-btn tw-qv-visit">
+                    <i className="fas fa-store"></i> Visit Shop
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ====== FLOATING CONTACT BUTTONS ====== */}
+      <div className="tw-float-btns">
+        <a href="https://wa.me/923003456447" target="_blank" rel="noopener noreferrer" className="tw-float-btn tw-float-whatsapp" title="WhatsApp Us">
+          <i className="fab fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="tel:03003456447" className="tw-float-btn tw-float-call" title="Call Us">
+          <i className="fas fa-phone"></i>
+          <span>Call Now</span>
+        </a>
+      </div>
+
+      {/* ====== SCROLL TOP ====== */}
+      <button
+        className={`tw-scroll-top${showScrollTop ? ' show' : ''}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      >
+        <i className="fas fa-chevron-up"></i>
+      </button>
     </div>
   );
 }
 
-export default App;
