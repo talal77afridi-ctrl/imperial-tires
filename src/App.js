@@ -1,13 +1,8 @@
-﻿import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import './App.css';
 
 // ===== EXACT ORIGINAL WEBSITE IMAGE URLs =====
 const LOGO = '/logotires.png';
-
-const HERO_SLIDES = [
-  'https://themes.webdevia.com/tires-wheels/wp-content/uploads/revslider/dark_home/slide-1.jpg',
-  'https://themes.webdevia.com/tires-wheels/wp-content/uploads/revslider/dark_home/slide1.jpg',
-];
 
 const TIRE_DIAGRAM = 'https://themes.webdevia.com/tires-wheels/wp-content/uploads/revslider/dark_home/tire-sizes.png';
 const ABOUT_IMG = 'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2015/09/pic-1.png';
@@ -138,17 +133,10 @@ const BLOG_POSTS = [
   },
 ];
 
-const TEAM = [
-  { name:'John Maxwell', role:'CEO & Founder', img:'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2016/05/founder-1.jpg' },
-  { name:'Jessica Walker', role:'Sales Manager', img:'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2016/05/founder-2.jpg' },
-  { name:'Mark Thompson', role:'Lead Mechanic', img:'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2016/05/founder-3.jpg' },
-  { name:'Sarah Collins', role:'Customer Support', img:'https://themes.webdevia.com/tires-wheels/wp-content/uploads/2016/06/founder-4-1.jpg' },
-];
-
 const NAV_ITEMS = [
-  { label: 'HOME', href: '#' },
+  { label: 'HOME', href: '#home' },
   { label: 'ABOUT US', href: '#about' },
-  { label: 'SERVICES', href: '#', drop: [
+  { label: 'SERVICES', href: '#services', drop: [
     { label: 'Wheels & Tire Protection',            page: 'svc-protection' },
     { label: 'Tire Rotation Services',              page: 'svc-rotation' },
     { label: 'Tire Alignment Services',             page: 'svc-alignment' },
@@ -156,7 +144,7 @@ const NAV_ITEMS = [
     { label: 'Tire & Wheel Service Coupons',        page: 'svc-coupons' },
   ]},
   { label: 'BLOG', href: '#blog' },
-  { label: 'PAGES', href: '#', drop: [
+  { label: 'PAGES', href: '#home', drop: [
     { label: 'About Us',    page: 'page-about' },
     { label: 'Our Team',    page: 'page-team' },
     { label: 'FAQ',         page: 'page-faq' },
@@ -499,7 +487,7 @@ export default function App() {
         <header className="tw-topbar">
           <div className="tw-topbar-inner">
             <div className="tw-logo">
-              <a href="#"><img src={LOGO} alt="Tires & Wheels" /></a>
+              <button className="tw-logo-btn" onClick={() => { setCurrentPage(null); window.scrollTo({top:0,behavior:'smooth'}); }}><img src={LOGO} alt="Tires & Wheels" /></button>
             </div>
             <div className="tw-contact-info">
               <a href="tel:03003456447" className="tw-info-item tw-info-link">
@@ -530,9 +518,9 @@ export default function App() {
                     <ul className="tw-dropdown">
                       {item.drop.map(d => (
                         <li key={d.page}>
-                          <a href="#" onClick={e => { e.preventDefault(); setCurrentPage(d.page); window.scrollTo({top:0,behavior:'smooth'}); }}>
+                          <button className="tw-dropdown-btn" onClick={() => { setCurrentPage(d.page); window.scrollTo({top:0,behavior:'smooth'}); }}>
                             {d.label}
-                          </a>
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -563,9 +551,9 @@ export default function App() {
                     <ul className="tw-mobile-submenu">
                       {item.drop.map(d => (
                         <li key={d.page}>
-                          <a href="#" onClick={e => { e.preventDefault(); setCurrentPage(d.page); setMobileOpen(false); setMobileDropOpen({}); window.scrollTo({top:0,behavior:'smooth'}); }}>
+                          <button className="tw-mobile-submenu-btn" onClick={() => { setCurrentPage(d.page); setMobileOpen(false); setMobileDropOpen({}); window.scrollTo({top:0,behavior:'smooth'}); }}>
                             <i className="fas fa-chevron-right" style={{marginRight:6,fontSize:9,color:'#c9a84c'}}></i>{d.label}
-                          </a>
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -593,7 +581,7 @@ export default function App() {
         <header className="tw-topbar">
           <div className="tw-topbar-inner">
             <div className="tw-logo">
-              <a href="#"><img src={LOGO} alt="Tires & Wheels" /></a>
+              <button className="tw-logo-btn" onClick={() => window.scrollTo({top:0,behavior:'smooth'})}><img src={LOGO} alt="Tires & Wheels" /></button>
             </div>
             <div className="tw-contact-info">
               <a href="tel:03003456447" className="tw-info-item tw-info-link">
@@ -626,9 +614,9 @@ export default function App() {
                     <ul className="tw-dropdown">
                       {item.drop.map(d => (
                         <li key={d.page}>
-                          <a href="#" onClick={e => { e.preventDefault(); setCurrentPage(d.page); window.scrollTo({top:0,behavior:'smooth'}); }}>
+                          <button className="tw-dropdown-btn" onClick={() => { setCurrentPage(d.page); window.scrollTo({top:0,behavior:'smooth'}); }}>
                             {d.label}
-                          </a>
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -659,9 +647,9 @@ export default function App() {
                     <ul className="tw-mobile-submenu">
                       {item.drop.map(d => (
                         <li key={d.page}>
-                          <a href="#" onClick={e => { e.preventDefault(); setCurrentPage(d.page); setMobileOpen(false); setMobileDropOpen({}); window.scrollTo({top:0,behavior:'smooth'}); }}>
+                          <button className="tw-mobile-submenu-btn" onClick={() => { setCurrentPage(d.page); setMobileOpen(false); setMobileDropOpen({}); window.scrollTo({top:0,behavior:'smooth'}); }}>
                             <i className="fas fa-chevron-right" style={{marginRight:6,fontSize:9,color:'#c9a84c'}}></i>{d.label}
-                          </a>
+                          </button>
                         </li>
                       ))}
                     </ul>
@@ -701,7 +689,7 @@ export default function App() {
                   <span>{tireWidth}</span><i className={`fas fa-chevron-${finderDrop==='width'?'up':'down'}`}></i>
                   {finderDrop==='width' && (
                     <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
-                      {TIRE_WIDTHS.map(w => <li key={w} className={tireWidth==w?'active':''} onClick={() => { setTireWidth(String(w)); setFinderDrop(null); }}>{w}</li>)}
+                      {TIRE_WIDTHS.map(w => <li key={w} className={tireWidth===String(w)?'active':''} onClick={() => { setTireWidth(String(w)); setFinderDrop(null); }}>{w}</li>)}
                     </ul>
                   )}
                 </div>
@@ -712,7 +700,7 @@ export default function App() {
                   <span>{aspectRatio}</span><i className={`fas fa-chevron-${finderDrop==='ratio'?'up':'down'}`}></i>
                   {finderDrop==='ratio' && (
                     <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
-                      {ASPECT_RATIOS.map(r => <li key={r} className={aspectRatio==r?'active':''} onClick={() => { setAspectRatio(String(r)); setFinderDrop(null); }}>{r}</li>)}
+                      {ASPECT_RATIOS.map(r => <li key={r} className={aspectRatio===String(r)?'active':''} onClick={() => { setAspectRatio(String(r)); setFinderDrop(null); }}>{r}</li>)}
                     </ul>
                   )}
                 </div>
@@ -723,7 +711,7 @@ export default function App() {
                   <span>{rimSize}</span><i className={`fas fa-chevron-${finderDrop==='rim'?'up':'down'}`}></i>
                   {finderDrop==='rim' && (
                     <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
-                      {RIM_SIZES.map(r => <li key={r} className={rimSize==r?'active':''} onClick={() => { setRimSize(String(r)); setFinderDrop(null); }}>{r}</li>)}
+                      {RIM_SIZES.map(r => <li key={r} className={rimSize===String(r)?'active':''} onClick={() => { setRimSize(String(r)); setFinderDrop(null); }}>{r}</li>)}
                     </ul>
                   )}
                 </div>
@@ -768,7 +756,7 @@ export default function App() {
                 your budget and whatever the size of car you are looking for, we are sure we can help
                 you find what's right for you.
               </p>
-              <a href="#" className="tw-btn-gold">READ MORE</a>
+              <button className="tw-btn-gold" onClick={() => {}}>READ MORE</button>
             </div>
           </div>
         </div>
@@ -916,7 +904,7 @@ export default function App() {
                   </div>
                   <h4>{post.title}</h4>
                   <p>{post.excerpt}</p>
-                  <a href="#" className="tw-btn-read" onClick={e => { e.preventDefault(); setBlogPost(post); window.scrollTo({top:0,behavior:'smooth'}); }}>READ MORE <i className="fas fa-arrow-right"></i></a>
+                  <button className="tw-btn-read" onClick={() => { setBlogPost(post); window.scrollTo({top:0,behavior:'smooth'}); }}>READ MORE <i className="fas fa-arrow-right"></i></button>
                 </div>
               </div>
             ))}
@@ -992,9 +980,9 @@ export default function App() {
       <footer className="tw-footer" id="contact">
         <div className="tw-footer-inner">
           <div className="tw-footer-col">
-            <a href="#" className="tw-footer-logo">
+            <button className="tw-footer-logo" onClick={() => window.scrollTo({top:0,behavior:'smooth'})}>
               <img src={LOGO} alt="Imperial Tyres" />
-            </a>
+            </button>
             <p style={{color:'#888', fontSize:'13px', lineHeight:'1.8', marginTop:'10px'}}>
               Imperial Tyres #1 — Your trusted tire &amp; wheel specialists in Rawalpindi. Quality products and professional service since day one.
             </p>
