@@ -158,6 +158,15 @@ const TIRE_WIDTHS = [155,165,175,185,195,205,215,225,235,245,255,265];
 const ASPECT_RATIOS = [35,40,45,50,55,60,65,70,75,80];
 const RIM_SIZES = [12,13,14,15,16,17,18,19,20];
 
+const BRAND_PATTERNS = {
+  ALL:         [],
+  YOKOHAMA:    ['Advan V553','Advan V61','ES 32','GT 50','GT 51'],
+  DUNLOP:      ['R1','Deraza'],
+  BRIDGESTONE: ['Techno'],
+  CONTINENTAL: [],
+  CHINA:       [],
+};
+
 // ===== COUNTER =====
 function useCounter(target, active) {
   const [count, setCount] = useState(0);
@@ -178,11 +187,13 @@ function useCounter(target, active) {
 export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileDropOpen, setMobileDropOpen] = useState({});
+  const [brandFilter, setBrandFilter] = useState('ALL');
+  const [patternFilter, setPatternFilter] = useState('ALL');
   const [tireWidth, setTireWidth] = useState('155');
   const [aspectRatio, setAspectRatio] = useState('70');
   const [rimSize, setRimSize] = useState('12');
   const [finderResults, setFinderResults] = useState(null);
-  const [finderDrop, setFinderDrop] = useState(null); // 'width'|'ratio'|'rim'
+  const [finderDrop, setFinderDrop] = useState(null); // 'brand'|'pattern'|'width'|'ratio'|'rim'
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [statsActive, setStatsActive] = useState(false);
   const statsRef = useRef(null);
@@ -251,9 +262,12 @@ export default function App() {
     const sizeKey = `${tireWidth}/${aspectRatio}/${rimSize}`;
     const matched = PRODUCTS.filter(p => {
       const name = p.name.toLowerCase();
-      return name.includes(sizeKey.toLowerCase());
+      const sizeMatch = name.includes(sizeKey.toLowerCase());
+      const brandMatch = brandFilter === 'ALL' || p.brand.toUpperCase() === brandFilter;
+      const patternMatch = patternFilter === 'ALL' || name.includes(patternFilter.toLowerCase());
+      return sizeMatch && brandMatch && patternMatch;
     });
-    setFinderResults({ size: `${tireWidth}/${aspectRatio} R${rimSize}`, items: matched });
+    setFinderResults({ size: `${tireWidth}/${aspectRatio} R${rimSize}`, brand: brandFilter, pattern: patternFilter, items: matched });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -684,6 +698,21 @@ export default function App() {
             <img src={TIRE_DIAGRAM} alt="Tire Size" className="tw-tire-diagram-img" />
             <form className="tw-finder-row" onSubmit={handleFinder}>
               <div className="tw-finder-group">
+                <label>Category</label>
+                <div className="tw-custom-select" onClick={() => setFinderDrop(d => d==='brand' ? null : 'brand')}>
+                  <span>{brandFilter === 'ALL' ? 'All Brands' : brandFilter}</span><i className={`fas fa-chevron-${finderDrop==='brand'?'up':'down'}`}></i>
+                  {finderDrop==='brand' && (
+                    <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
+                      {['ALL','DUNLOP','YOKOHAMA','BRIDGESTONE','CONTINENTAL','CHINA'].map(b => (
+                        <li key={b} className={brandFilter===b?'active':''} onClick={() => { setBrandFilter(b); setPatternFilter('ALL'); setFinderDrop(null); }}>
+                          {b === 'ALL' ? 'All Brands' : b}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <div className="tw-finder-group">
                 <label>Tire Width</label>
                 <div className="tw-custom-select" onClick={() => setFinderDrop(d => d==='width' ? null : 'width')}>
                   <span>{tireWidth}</span><i className={`fas fa-chevron-${finderDrop==='width'?'up':'down'}`}></i>
@@ -712,6 +741,23 @@ export default function App() {
                   {finderDrop==='rim' && (
                     <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
                       {RIM_SIZES.map(r => <li key={r} className={rimSize===String(r)?'active':''} onClick={() => { setRimSize(String(r)); setFinderDrop(null); }}>{r}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </div>
+              <div className="tw-finder-group">
+                <label>Pattern</label>
+                <div className="tw-custom-select" onClick={() => setFinderDrop(d => d==='pattern' ? null : 'pattern')}>
+                  <span>{patternFilter === 'ALL' ? 'All Patterns' : patternFilter}</span><i className={`fas fa-chevron-${finderDrop==='pattern'?'up':'down'}`}></i>
+                  {finderDrop==='pattern' && (
+                    <ul className="tw-custom-options" onClick={e => e.stopPropagation()}>
+                      <li className={patternFilter==='ALL'?'active':''} onClick={() => { setPatternFilter('ALL'); setFinderDrop(null); }}>All Patterns</li>
+                      {(brandFilter === 'ALL'
+                        ? Object.values(BRAND_PATTERNS).flat()
+                        : (BRAND_PATTERNS[brandFilter] || [])
+                      ).map(pt => (
+                        <li key={pt} className={patternFilter===pt?'active':''} onClick={() => { setPatternFilter(pt); setFinderDrop(null); }}>{pt}</li>
+                      ))}
                     </ul>
                   )}
                 </div>
@@ -1080,7 +1126,7 @@ export default function App() {
             <div className="tw-finder-modal-header">
               <i className="fas fa-search"></i>
               <div>
-                <h2>Results for <span>{finderResults.size}</span></h2>
+                <h2>Results for <span>{finderResults.size}</span>{finderResults.brand !== 'ALL' && <> — <span>{finderResults.brand}</span></>}{finderResults.pattern && finderResults.pattern !== 'ALL' && <> · <span>{finderResults.pattern}</span></>}</h2>
                 <p>{finderResults.items.length > 0 ? `${finderResults.items.length} tire${finderResults.items.length !== 1 ? 's' : ''} found in our shop` : 'Available at our shop — contact us to order!'}</p>
               </div>
             </div>

@@ -391,7 +391,9 @@
   border-top: 3px solid #c9a84c;
   border-bottom: 1px solid #1e1e1e;
   padding: 24px 0;
-  overflow: hidden;
+  overflow: visible;
+  position: relative;
+  z-index: 50;
 }
 .tw-finder-inner {
   display: flex;
@@ -445,7 +447,7 @@
   color: #fff;
   padding: 9px 32px 9px 12px;
   font-size: 14px;
-  width: 120px;
+  width: 140px;
   cursor: pointer;
   user-select: none;
   display: flex;
@@ -1360,7 +1362,7 @@ a.tw-info-link:hover i { color: #c9a84c; }
   .tw-hero-content { padding: 0 24px; }
   .tw-hero-btns { flex-direction: column; gap: 12px; }
   .tw-btn-hero-primary, .tw-btn-hero-outline { width: 100%; max-width: 280px; text-align: center; justify-content: center; }
-  .tw-finder-bar { padding: 16px 0; overflow: hidden; }
+  .tw-finder-bar { padding: 16px 0; overflow: visible; }
   .tw-finder-inner { flex-direction: column; align-items: stretch; gap: 14px; padding: 0 16px; }
   .tw-finder-row { flex-direction: column; gap: 12px; width: 100%; }
   .tw-finder-group { width: 100%; }
